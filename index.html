@@ -270,15 +270,78 @@
       letter-spacing: 0.1em; text-transform: uppercase;
     }
 
+    /* =====================================================================
+       HYBRID SCROLLING: HORIZONTAL SCROLL-SNAP RAILS + ORGANIZED GRIDS
+       ===================================================================== */
+    .cat-controls {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .rail-arrows { display: inline-flex; gap: 6px; }
+    .rail-btn {
+      width: 36px; height: 36px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink);
+      display: grid; place-items: center; font-size: 0.95rem; font-weight: 900;
+      cursor: pointer; transition: all 0.2s var(--ease);
+    }
+    .rail-btn:hover { border-color: var(--pink); color: var(--pink); background: rgba(245, 139, 208, 0.08); }
+    .rail-btn:disabled { opacity: 0.3; cursor: default; }
+
+    /* Horizontal Carousel Rail (natural trackpad/touch/arrow scrolling, zero hijack) */
+    .h-rail {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      padding: 4px 2px 18px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(245, 139, 208, 0.45) rgba(255, 255, 255, 0.05);
+    }
+    .h-rail::-webkit-scrollbar { height: 5px; }
+    .h-rail::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+    .h-rail::-webkit-scrollbar-thumb { background: rgba(245, 139, 208, 0.5); }
+    .h-rail::-webkit-scrollbar-thumb:hover { background: var(--pink); }
+
+    .h-rail > .media-card,
+    .h-rail > .reel-card {
+      scroll-snap-align: start;
+      flex: 0 0 auto;
+    }
+    .h-rail.rail-posters > .media-card { width: 252px; }
+    .h-rail.rail-squares > .media-card { width: 280px; }
+    .h-rail.rail-editorial > .media-card { width: 270px; }
+    .h-rail.rail-landscape > .media-card { width: 340px; }
+    .h-rail.rail-reels > .reel-card { width: 224px; }
+
+    /* Subtle Horizontal Rail Progress Track */
+    .rail-progress {
+      height: 2px; width: 100%; background: rgba(255, 255, 255, 0.08);
+      margin-top: 2px; overflow: hidden;
+    }
+    .rail-progress-fill {
+      height: 100%; width: 28%; background: linear-gradient(90deg, var(--pink), var(--pink-vivid));
+      transition: transform 0.12s linear, width 0.2s ease;
+      transform-origin: left;
+    }
+
     /* Unified Aspect-Ratio-Safe Media Cards (ZERO Stretching / ZERO Cropping) */
     .gallery-grid { display: grid; gap: 18px; }
-    .grid-posters { grid-template-columns: repeat(4, 1fr); }
-    .grid-squares { grid-template-columns: repeat(3, 1fr); }
-    .grid-editorial { grid-template-columns: repeat(4, 1fr); }
-    .grid-landscape { grid-template-columns: repeat(3, 1fr); }
-    .grid-wide { grid-template-columns: repeat(2, 1fr); margin-top: 18px; }
+    .grid-wide { grid-template-columns: repeat(2, 1fr); margin-top: 20px; }
     .grid-brand-top { grid-template-columns: repeat(2, 1fr); max-width: 720px; margin-bottom: 18px; }
     .grid-brand-cards { grid-template-columns: repeat(2, 1fr); }
+
+    /* Staggered Card Entrance (lightweight, reduced-motion safe) */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      transition-delay: calc(var(--i, 0) * 55ms);
+    }
+    .is-visible .stagger-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     .media-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -411,18 +474,19 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 960px) {
-      .grid-posters, .grid-editorial { grid-template-columns: repeat(2, 1fr); }
-      .grid-squares, .grid-landscape { grid-template-columns: repeat(2, 1fr); }
-    }
     @media (max-width: 760px) {
-      .service-grid, .about-grid, .grid-brand-cards, .grid-wide { grid-template-columns: 1fr; }
+      .service-grid, .about-grid, .grid-brand-cards, .grid-wide, .grid-brand-top { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .workspace-bar { top: 57px; }
+      .h-rail.rail-posters > .media-card { width: 220px; }
+      .h-rail.rail-squares > .media-card { width: 240px; }
+      .h-rail.rail-editorial > .media-card { width: 240px; }
+      .h-rail.rail-landscape > .media-card { width: 280px; }
+      .h-rail.rail-reels > .reel-card { width: 196px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
+      .reveal, .stagger-item { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
@@ -564,9 +628,13 @@
               <h3>Product Advertisements</h3>
               <p class="cat-desc">Studio-grade product reveals, hero framing, and pacing designed to elevate fragrances, skincare, and wellness brands.</p>
             </div>
-            <span class="cat-meta">4 Reels • 9:16 Vertical</span>
+            <div class="cat-controls">
+              <span class="cat-meta">4 Reels • Swipe →</span>
+              <div class="rail-arrows"><button type="button" class="rail-btn rail-prev" aria-label="Scroll left">←</button><button type="button" class="rail-btn rail-next" aria-label="Scroll right">→</button></div>
+            </div>
           </div>
-          <div class="reels-grid" data-reel-cat="commercial"></div>
+          <div class="h-rail rail-reels" data-reel-cat="commercial"></div>
+          <div class="rail-progress" aria-hidden="true"><div class="rail-progress-fill"></div></div>
         </div>
 
         <!-- V2: Promotional & Direct-Response Video Ads -->
@@ -577,9 +645,13 @@
               <h3>Promotional &amp; Direct-Response Ads</h3>
               <p class="cat-desc">Hook-first UGC ads, customer testimonials, and health/wellness pattern-interrupt edits built for Meta, TikTok, and Reels.</p>
             </div>
-            <span class="cat-meta">7 Reels • 9:16 Vertical</span>
+            <div class="cat-controls">
+              <span class="cat-meta">7 Reels • Swipe →</span>
+              <div class="rail-arrows"><button type="button" class="rail-btn rail-prev" aria-label="Scroll left">←</button><button type="button" class="rail-btn rail-next" aria-label="Scroll right">→</button></div>
+            </div>
           </div>
-          <div class="reels-grid" data-reel-cat="promo"></div>
+          <div class="h-rail rail-reels" data-reel-cat="promo"></div>
+          <div class="rail-progress" aria-hidden="true"><div class="rail-progress-fill"></div></div>
         </div>
 
         <!-- V3: Short-Form TikTok & Reels Storytelling -->
@@ -590,9 +662,13 @@
               <h3>TikTok, Reels &amp; AI Storytelling</h3>
               <p class="cat-desc">Stylized 3D character ads, narrative storytelling cuts, and viral AI POV skits engineered for scroll-stopping retention.</p>
             </div>
-            <span class="cat-meta">9 Reels • 9:16 Vertical</span>
+            <div class="cat-controls">
+              <span class="cat-meta">9 Reels • Swipe →</span>
+              <div class="rail-arrows"><button type="button" class="rail-btn rail-prev" aria-label="Scroll left">←</button><button type="button" class="rail-btn rail-next" aria-label="Scroll right">→</button></div>
+            </div>
           </div>
-          <div class="reels-grid" data-reel-cat="storytelling"></div>
+          <div class="h-rail rail-reels" data-reel-cat="storytelling"></div>
+          <div class="rail-progress" aria-hidden="true"><div class="rail-progress-fill"></div></div>
         </div>
 
         <!-- V4: Educational & Motion Reels -->
@@ -603,9 +679,13 @@
               <h3>Educational &amp; Motion Reels</h3>
               <p class="cat-desc">Repeatable faceless trivia and informational vertical reels with clean graphic callouts and timed text reveals.</p>
             </div>
-            <span class="cat-meta">5 Reels • 9:16 Vertical</span>
+            <div class="cat-controls">
+              <span class="cat-meta">5 Reels • Swipe →</span>
+              <div class="rail-arrows"><button type="button" class="rail-btn rail-prev" aria-label="Scroll left">←</button><button type="button" class="rail-btn rail-next" aria-label="Scroll right">→</button></div>
+            </div>
           </div>
-          <div class="reels-grid" data-reel-cat="edu"></div>
+          <div class="h-rail rail-reels" data-reel-cat="edu"></div>
+          <div class="rail-progress" aria-hidden="true"><div class="rail-progress-fill"></div></div>
         </div>
 
         <!-- Video Service Inquiry Bar -->
@@ -631,9 +711,12 @@
               <h3>Poster Designs</h3>
               <p class="cat-desc">High-contrast portrait posters for live tournaments, campus events, and boutique product launches—displayed in full uncropped poster proportions.</p>
             </div>
-            <span class="cat-meta">8 Posters • Portrait Format</span>
+            <div class="cat-controls">
+              <span class="cat-meta">8 Posters • Swipe →</span>
+              <div class="rail-arrows"><button type="button" class="rail-btn rail-prev" aria-label="Scroll left">←</button><button type="button" class="rail-btn rail-next" aria-label="Scroll right">→</button></div>
+            </div>
           </div>
-          <div class="gallery-grid grid-posters">
+          <div class="h-rail rail-posters">
             <div class="media-card open-modal" data-img="assets/hd/poster_01.jpg" data-title="Circuits Individual Poster" data-summary="Event poster designed in Adobe Photoshop & Canva with bold focal typography.">
               <div class="frame ratio-poster"><img src="assets/hd/poster_01.jpg" alt="Circuits Individual Poster" loading="lazy" /></div>
               <div class="media-cap"><span class="media-title">Circuits Poster</span><span class="media-tag">Poster</span></div>
@@ -667,6 +750,7 @@
               <div class="media-cap"><span class="media-title">Liyara Launch 03</span><span class="media-tag">Minimalist</span></div>
             </div>
           </div>
+          <div class="rail-progress" aria-hidden="true"><div class="rail-progress-fill"></div></div>
         </div>
 
         <!-- G2: Social Media Graphics (Consistent 1:1 Square Ratio) -->
@@ -677,9 +761,12 @@
               <h3>Social Media Graphics</h3>
               <p class="cat-desc">Scroll-stopping square feed announcements, campaign pubmats, and event guides tailored for Facebook and Instagram feeds.</p>
             </div>
-            <span class="cat-meta">6 Graphics • 1:1 Square</span>
+            <div class="cat-controls">
+              <span class="cat-meta">6 Graphics • Swipe →</span>
+              <div class="rail-arrows"><button type="button" class="rail-btn rail-prev" aria-label="Scroll left">←</button><button type="button" class="rail-btn rail-next" aria-label="Scroll right">→</button></div>
+            </div>
           </div>
-          <div class="gallery-grid grid-squares">
+          <div class="h-rail rail-squares">
             <div class="media-card open-modal" data-img="assets/hd/social_01.jpg" data-title="Buwan ng Wika Pubmat" data-summary="Vibrant cultural celebration graphic designed for high social engagement.">
               <div class="frame ratio-square"><img src="assets/hd/social_01.jpg" alt="Buwan ng Wika Pubmat" loading="lazy" /></div>
               <div class="media-cap"><span class="media-title">Buwan ng Wika</span><span class="media-tag">1:1 Social</span></div>
@@ -705,6 +792,7 @@
               <div class="media-cap"><span class="media-title">Social Promo</span><span class="media-tag">Promo</span></div>
             </div>
           </div>
+          <div class="rail-progress" aria-hidden="true"><div class="rail-progress-fill"></div></div>
         </div>
 
         <!-- G3: Branding & Visual Identity (Native 1:1 Logos + 1.9:1 QR Cards) -->
@@ -747,9 +835,12 @@
               <h3>Editorial &amp; Publication Layouts</h3>
               <p class="cat-desc">Multi-column publication spreads, technical feature articles, and structured broadsheets designed for effortless print readability.</p>
             </div>
-            <span class="cat-meta">8 Layouts • Flat HD Spreads</span>
+            <div class="cat-controls">
+              <span class="cat-meta">8 Spreads • Swipe →</span>
+              <div class="rail-arrows"><button type="button" class="rail-btn rail-prev" aria-label="Scroll left">←</button><button type="button" class="rail-btn rail-next" aria-label="Scroll right">→</button></div>
+            </div>
           </div>
-          <div class="gallery-grid grid-editorial">
+          <div class="h-rail rail-editorial">
             <div class="media-card open-modal" data-img="assets/hd/editorial_01.jpg" data-title="Editorial Spread 01" data-summary="Structured multi-column publication spread with baseline grid alignment.">
               <div class="frame ratio-square"><img src="assets/hd/editorial_01.jpg" alt="Editorial Spread 01" loading="lazy" /></div>
               <div class="media-cap"><span class="media-title">Spread 01</span><span class="media-tag">Editorial</span></div>
@@ -783,6 +874,7 @@
               <div class="media-cap"><span class="media-title">Spread 08</span><span class="media-tag">Print</span></div>
             </div>
           </div>
+          <div class="rail-progress" aria-hidden="true"><div class="rail-progress-fill"></div></div>
         </div>
 
         <!-- G5: Marketing & Event Collaterals (Native Landscape + Wide Ticket Formats) -->
@@ -793,9 +885,12 @@
               <h3>Marketing Materials &amp; Event Collaterals</h3>
               <p class="cat-desc">Landscape campaign slides, promotional handouts, and custom wide-format event tickets—each preserved in its exact native landscape proportions.</p>
             </div>
-            <span class="cat-meta">7 Collaterals • Landscape &amp; Banner</span>
+            <div class="cat-controls">
+              <span class="cat-meta">7 Collaterals • Swipe →</span>
+              <div class="rail-arrows"><button type="button" class="rail-btn rail-prev" aria-label="Scroll left">←</button><button type="button" class="rail-btn rail-next" aria-label="Scroll right">→</button></div>
+            </div>
           </div>
-          <div class="gallery-grid grid-landscape">
+          <div class="h-rail rail-landscape">
             <div class="media-card open-modal" data-img="assets/hd/pubmat_01.jpg" data-title="Marketing Slide 01" data-summary="Landscape promotional material with clean information hierarchy.">
               <div class="frame ratio-landscape"><img src="assets/hd/pubmat_01.jpg" alt="Marketing Slide 01" loading="lazy" /></div>
               <div class="media-cap"><span class="media-title">Campaign Deck 01</span><span class="media-tag">Landscape</span></div>
@@ -817,6 +912,7 @@
               <div class="media-cap"><span class="media-title">Promo Banner</span><span class="media-tag">Landscape</span></div>
             </div>
           </div>
+          <div class="rail-progress" aria-hidden="true"><div class="rail-progress-fill"></div></div>
 
           <!-- Wide Event Tickets in Exact 3.09:1 Ticket Aspect Ratio -->
           <div class="gallery-grid grid-wide">
@@ -983,10 +1079,10 @@
       ]
     };
 
-    document.querySelectorAll('.reels-grid[data-reel-cat]').forEach((grid) => {
-      const list = REEL_GROUPS[grid.dataset.reelCat] || [];
-      grid.innerHTML = list.map((item, i) => `
-        <div class="reel-card open-modal" tabindex="0" role="button" data-video="${item.src}" data-poster="${item.poster}" data-title="${item.title}" data-summary="${item.tag} — Edited for high mobile retention, clean pacing, and scroll-stopping hooks." data-service-type="video">
+    document.querySelectorAll('.h-rail[data-reel-cat]').forEach((rail) => {
+      const list = REEL_GROUPS[rail.dataset.reelCat] || [];
+      rail.innerHTML = list.map((item, i) => `
+        <div class="reel-card stagger-item open-modal" style="--i:${i}" tabindex="0" role="button" data-video="${item.src}" data-poster="${item.poster}" data-title="${item.title}" data-summary="${item.tag} — Edited for high mobile retention, clean pacing, and scroll-stopping hooks." data-service-type="video">
           <img class="reel-poster" src="${item.poster}" alt="${item.title}" loading="lazy" />
           <span class="reel-badge">0${i + 1} • PLAY</span>
           <div class="reel-play" aria-hidden="true">▶</div>
@@ -996,6 +1092,42 @@
           </div>
         </div>
       `).join('');
+    });
+
+    // Apply subtle staggered reveal indices to every graphic media card
+    document.querySelectorAll('.category-section').forEach((sec) => {
+      sec.querySelectorAll('.media-card').forEach((card, idx) => {
+        card.classList.add('stagger-item');
+        card.style.setProperty('--i', Math.min(idx, 7));
+      });
+    });
+
+    // Horizontal Rail Navigation Buttons & Live Progress Bar (Natural scrolling, zero hijacking)
+    document.querySelectorAll('.category-section').forEach((sec) => {
+      const rail = sec.querySelector('.h-rail');
+      if (!rail) return;
+      const prev = sec.querySelector('.rail-prev');
+      const next = sec.querySelector('.rail-next');
+      const fill = sec.querySelector('.rail-progress-fill');
+
+      function updateRailUI() {
+        const max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+        if (prev) prev.disabled = rail.scrollLeft <= 4;
+        if (next) next.disabled = max <= 4 || rail.scrollLeft >= max - 4;
+        if (fill) {
+          const visibleRatio = rail.scrollWidth > 0 ? Math.min(1, rail.clientWidth / rail.scrollWidth) : 1;
+          const pct = max > 0 ? rail.scrollLeft / max : 0;
+          fill.style.width = `${Math.max(18, visibleRatio * 100)}%`;
+          fill.style.transform = `translateX(${pct * ((1 - Math.max(0.18, visibleRatio)) / Math.max(0.18, visibleRatio)) * 100}%)`;
+        }
+      }
+
+      const step = () => Math.max(260, Math.round(rail.clientWidth * 0.72));
+      prev?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+      next?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+      rail.addEventListener('scroll', updateRailUI, { passive: true });
+      window.addEventListener('resize', updateRailUI, { passive: true });
+      setTimeout(updateRailUI, 120);
     });
 
     // 4. Smart Service Selector & Category Filtering
