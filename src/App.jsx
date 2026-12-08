@@ -10,6 +10,7 @@ import {
 import { VIDEO_CATEGORIES, GRAPHIC_CATEGORIES } from './data/portfolioData';
 import FeaturedStory from './components/FeaturedStory';
 import ProjectRail, { cardVariants, containerVariants } from './components/ProjectRail';
+import DarkroomHeroBg from './components/DarkroomHeroBg';
 
 const SUB_PILLS = {
   all: [
@@ -158,8 +159,9 @@ export default function App() {
       </header>
 
       <main id="top">
-        {/* 1. Hero Section with Entrance & useScroll/useTransform Parallax */}
+        {/* 1. Hero Section with Darkroom Spotlight + Entrance & useScroll/useTransform Parallax */}
         <section className="hero-wrap" ref={heroRef}>
+          <DarkroomHeroBg heroRef={heroRef} />
           <motion.div className="backdrop-word" style={{ x: backdropX }} aria-hidden="true">
             PUNONGBAYAN
           </motion.div>
