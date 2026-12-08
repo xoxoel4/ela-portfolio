@@ -4,22 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ela Punongbayan — Multimedia &amp; Layout Designer</title>
-  <meta name="description" content="Creative Portfolio of Ela Punongbayan — Multimedia &amp; Layout Designer specializing in graphic layout, brand identity, and short-form video editing." />
+  <meta name="description" content="Creative Portfolio of Ela Punongbayan — Multimedia &amp; Layout Designer specializing in Graphic Design (posters, social media, branding, editorial) and Short-Form Video Editing." />
   <style>
     :root {
-      --bg: #0A0A0C;
-      --surface: #121216;
-      --surface-2: #191920;
+      --bg: #0A0A0D;
+      --surface: #121217;
+      --surface-2: #181820;
       --ink: #FFFFFF;
-      --muted: #A9A9B8;
+      --body: #D6D6E2;
+      --muted: #9A9AAC;
       --pink: #F58BD0;
       --pink-vivid: #EB5BB5;
       --plum: #5C164E;
       --paper: #FFFFFF;
       --paper-ink: #0B0B0D;
-      --grid-line: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.12);
-      --max-w: 1140px;
+      --grid-line: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(245, 139, 208, 0.45);
+      --max-w: 1180px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -27,599 +30,398 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* Subtle Vertical Editorial Gridlines */
+    /* Subtle Vertical Editorial Grid & Film Grain */
     .editorial-grid {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
       background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
       background-size: 25% 100%;
     }
-
-    /* Subtle Film Grain Overlay */
     .grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.045;
+      position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.04;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Scroll Progress Bar */
+    /* Top Reading Progress Rail */
     .scroll-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
       background: linear-gradient(90deg, var(--pink), var(--pink-vivid), #FFFFFF);
-      z-index: 200;
-      transition: width 0.08s linear;
+      z-index: 300; transition: width 0.08s linear;
     }
 
-    /* Top Bar */
+    /* Sticky Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background: rgba(10, 10, 12, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 150;
+      background: rgba(10, 10, 13, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      max-width: var(--max-w); margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .id-stack {
-      text-decoration: none;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
+    .id-stack { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; line-height: 1.15; }
+    .id-name { font-size: 0.92rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; }
+    .id-role { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.03em; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      text-decoration: none; color: var(--body); font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s;
     }
-    .id-name {
-      font-size: 0.92rem;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .id-role {
-      font-size: 0.72rem;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .section-indicator {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.12em;
-      color: var(--pink);
-      text-transform: uppercase;
-    }
+    .nav-links a:hover { color: var(--pink); }
     .menu-btn {
-      background: var(--pink);
-      color: var(--paper-ink);
-      border: none;
-      padding: 8px 16px;
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transform: rotate(-3deg);
-      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      background: var(--pink); color: var(--paper-ink); border: none;
+      padding: 8px 16px; font-size: 0.76rem; font-weight: 900;
+      letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+      transform: rotate(-2.5deg); transition: transform 0.2s var(--ease), background 0.2s;
     }
-    .menu-btn:hover {
-      background: #FFFFFF;
-      transform: rotate(0deg) scale(1.04);
-      box-shadow: 0 0 24px rgba(245, 139, 208, 0.45);
-    }
+    .menu-btn:hover { background: #FFFFFF; transform: rotate(0deg) scale(1.04); }
 
     /* Full-Screen Menu Overlay */
     .menu-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      background: radial-gradient(circle at 80% 20%, rgba(92, 22, 78, 0.65), rgba(10, 10, 12, 0.98) 65%);
-      backdrop-filter: blur(18px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 18px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
+      position: fixed; inset: 0; z-index: 400;
+      background: radial-gradient(circle at 80% 20%, rgba(92, 22, 78, 0.65), rgba(10, 10, 13, 0.98) 65%);
+      backdrop-filter: blur(20px);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px;
+      opacity: 0; pointer-events: none; transition: opacity 0.28s var(--ease);
     }
     .menu-overlay.open { opacity: 1; pointer-events: auto; }
     .menu-close {
-      position: absolute;
-      top: 24px;
-      right: 28px;
-      background: var(--paper);
-      color: var(--paper-ink);
-      border: none;
-      padding: 8px 16px;
-      font-weight: 900;
-      letter-spacing: 0.1em;
-      cursor: pointer;
-      transform: rotate(2deg);
+      position: absolute; top: 24px; right: 28px; background: var(--paper); color: var(--paper-ink);
+      border: none; padding: 8px 16px; font-weight: 900; letter-spacing: 0.1em; cursor: pointer;
     }
     .menu-link {
-      text-decoration: none;
-      color: var(--ink);
-      font-size: clamp(2rem, 6vw, 3.8rem);
-      font-weight: 950;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-      transition: color 0.18s ease, transform 0.18s ease;
+      text-decoration: none; color: var(--ink); font-size: clamp(1.9rem, 5vw, 3.4rem);
+      font-weight: 950; letter-spacing: -0.03em; text-transform: uppercase;
+      transition: color 0.2s, transform 0.2s var(--ease);
     }
-    .menu-link span {
-      font-size: 0.9rem;
-      font-family: ui-monospace, monospace;
-      color: var(--pink);
-      margin-right: 12px;
-      vertical-align: middle;
-    }
-    .menu-link:hover { color: var(--pink); transform: translateX(10px); }
+    .menu-link span { font-size: 0.85rem; font-family: ui-monospace, monospace; color: var(--pink); margin-right: 12px; }
+    .menu-link:hover { color: var(--pink); transform: translateX(8px); }
 
     main { position: relative; z-index: 2; }
     .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
-    section { scroll-margin-top: 76px; }
-
-    /* Hero with Pink-to-Plum-to-Obsidian Atmospheric Gradient */
-    .hero-wrap {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(900px 460px at 50% -10%, rgba(245, 139, 208, 0.42), transparent 65%),
-        radial-gradient(700px 420px at 85% 25%, rgba(92, 22, 78, 0.55), transparent 65%),
-        linear-gradient(180deg, #2B0D27 0%, #0A0A0C 78%);
-      border-bottom: 1px solid var(--border);
-      padding: 90px 24px 86px;
-    }
-    .backdrop-word {
-      position: absolute;
-      top: 12%;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: clamp(5.5rem, 18vw, 15rem);
-      font-weight: 950;
-      letter-spacing: -0.05em;
-      text-transform: uppercase;
-      color: rgba(245, 139, 208, 0.11);
-      white-space: nowrap;
-      pointer-events: none;
-      user-select: none;
-      line-height: 0.85;
-      transition: transform 0.1s linear;
-    }
-    .hero-inner {
-      position: relative;
-      max-width: 860px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .cutout-strip {
-      display: inline-block;
-      background: var(--paper);
-      color: var(--paper-ink);
-      padding: 5px 14px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    }
-    .cutout-strip.tilt-l { transform: rotate(-2.5deg); }
-    .cutout-strip.tilt-r { transform: rotate(2deg); }
-
-    .hero-wrap h1 {
-      margin: 22px 0 18px;
-      font-size: clamp(2.8rem, 8.2vw, 5.8rem);
-      font-weight: 950;
-      line-height: 0.92;
-      letter-spacing: -0.04em;
-      text-transform: uppercase;
-    }
-    .hero-wrap h1 .pk { color: var(--pink); }
-    .hero-wrap h1 .serif-accent {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-weight: 400;
-      color: var(--pink);
-    }
-    .hero-strips {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      margin: 22px auto 32px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
+    section { scroll-margin-top: 84px; }
 
     /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      transition: all 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--border); transition: all 0.22s var(--ease);
     }
-    .btn-pink {
-      background: var(--pink);
-      color: var(--paper-ink);
-      border-color: var(--pink);
-    }
-    .btn-pink:hover {
-      background: #FFFFFF;
-      border-color: #FFFFFF;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(245, 139, 208, 0.35);
-    }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--ink);
-    }
-    .btn-ghost:hover {
-      border-color: var(--pink);
-      color: var(--pink);
-      transform: translateY(-2px);
-    }
+    .btn-pink { background: var(--pink); color: var(--paper-ink); border-color: var(--pink); }
+    .btn-pink:hover { background: #FFFFFF; border-color: #FFFFFF; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(245, 139, 208, 0.28); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.035); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--pink); color: var(--pink); transform: translateY(-2px); }
 
-    /* Section Framing */
+    /* Hero */
+    .hero-wrap {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(920px 480px at 50% -10%, rgba(245, 139, 208, 0.36), transparent 65%),
+        radial-gradient(700px 420px at 85% 25%, rgba(92, 22, 78, 0.52), transparent 65%),
+        linear-gradient(180deg, #250B21 0%, #0A0A0D 82%);
+      border-bottom: 1px solid var(--border);
+      padding: 78px 24px 72px;
+    }
+    .backdrop-word {
+      position: absolute; top: 10%; left: 50%; transform: translateX(-50%);
+      font-size: clamp(5rem, 17vw, 14rem); font-weight: 950; letter-spacing: -0.05em;
+      text-transform: uppercase; color: rgba(245, 139, 208, 0.09);
+      white-space: nowrap; pointer-events: none; user-select: none; line-height: 0.85;
+    }
+    .hero-inner { position: relative; max-width: 860px; margin: 0 auto; text-align: center; }
+    .cutout {
+      display: inline-block; background: var(--paper); color: var(--paper-ink);
+      padding: 5px 14px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.02em;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .tilt-l { transform: rotate(-2deg); }
+    .tilt-r { transform: rotate(1.8deg); }
+
+    .hero-wrap h1 {
+      margin: 22px 0 18px;
+      font-size: clamp(2.8rem, 7.6vw, 5.4rem);
+      font-weight: 950; line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase;
+    }
+    .hero-wrap h1 .pk { color: var(--pink); }
+    .hero-wrap h1 .serif { font-family: Georgia, serif; font-style: italic; font-weight: 400; color: var(--pink); }
+    .hero-sub { max-width: 640px; margin: 0 auto 28px; font-size: 1.02rem; color: var(--body); }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    /* =====================================================================
+       SECTION 1: CLIENT SERVICE SELECTOR (Option A vs Option B)
+       ===================================================================== */
     .section-pad { padding: 84px 0; border-bottom: 1px solid var(--border); }
     .eyebrow {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--pink);
-      margin-bottom: 8px;
+      font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--pink); margin-bottom: 8px;
     }
     .sec-title {
-      margin: 0 0 18px;
-      font-size: clamp(2rem, 4.5vw, 3.2rem);
-      font-weight: 950;
-      letter-spacing: -0.035em;
-      line-height: 0.98;
-      text-transform: uppercase;
+      margin: 0 0 14px; font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 950; letter-spacing: -0.03em; line-height: 1.02; text-transform: uppercase;
+    }
+    .sec-lead { max-width: 640px; color: var(--body); font-size: 0.98rem; margin: 0 0 36px; }
+
+    .service-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+    }
+    .service-card {
+      position: relative; background: var(--surface); border: 1px solid var(--border);
+      padding: 34px 32px; display: flex; flex-direction: column; justify-content: space-between;
+      gap: 24px; transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      cursor: pointer;
+    }
+    .service-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(460px circle at var(--x, 50%) var(--y, 50%), rgba(245, 139, 208, 0.14), transparent 60%);
+      transition: opacity 0.25s ease;
+    }
+    .service-card:hover { border-color: var(--border-strong); transform: translateY(-4px); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35); }
+    .service-card:hover::before { opacity: 1; }
+    .service-card.is-selected {
+      border-color: var(--pink);
+      background: linear-gradient(160deg, rgba(92, 22, 78, 0.32), var(--surface) 65%);
+      box-shadow: 0 0 0 1px var(--pink), 0 22px 48px rgba(245, 139, 208, 0.14);
+    }
+    .service-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .service-badge {
+      font-family: ui-monospace, monospace; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--pink);
+    }
+    .service-count {
+      font-size: 0.72rem; font-weight: 800; color: var(--paper-ink); background: var(--paper);
+      padding: 3px 9px; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .service-card h3 { margin: 0 0 10px; font-size: 1.65rem; font-weight: 950; text-transform: uppercase; letter-spacing: -0.02em; }
+    .service-desc { color: var(--body); font-size: 0.92rem; margin: 0 0 18px; }
+    .service-list {
+      list-style: none; padding: 0; margin: 0; display: grid; gap: 8px;
+      font-size: 0.88rem; color: #E4E4EE;
+    }
+    .service-list li { display: flex; align-items: center; gap: 9px; }
+    .service-list li::before { content: "✦"; color: var(--pink); font-size: 0.72rem; }
+    .service-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+
+    /* =====================================================================
+       STICKY PORTFOLIO WORKSPACE BAR
+       ===================================================================== */
+    .workspace-bar {
+      position: sticky; top: 61px; z-index: 100;
+      background: rgba(14, 14, 19, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .workspace-bar-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .mode-switch { display: inline-flex; border: 1px solid var(--border); background: var(--bg); padding: 3px; gap: 4px; }
+    .mode-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 16px; font-size: 0.76rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .mode-btn:hover { color: var(--ink); }
+    .mode-btn[aria-pressed="true"] { background: var(--pink); color: var(--paper-ink); }
+    .sub-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sub-pill {
+      padding: 7px 13px; border: 1px solid var(--border); background: transparent;
+      color: var(--muted); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; cursor: pointer; transition: all 0.18s var(--ease);
+    }
+    .sub-pill:hover { border-color: var(--pink); color: var(--ink); }
+    .sub-pill[aria-pressed="true"] { background: var(--paper); color: var(--paper-ink); border-color: var(--paper); }
+
+    /* =====================================================================
+       PORTFOLIO WORKSPACE (Aspect-Ratio-Safe Categorized Galleries)
+       ===================================================================== */
+    .workspace-wrap { padding: 64px 0 84px; border-bottom: 1px solid var(--border); }
+    .category-section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+    .category-section:first-child { padding-top: 12px; }
+    .category-section:last-child { border-bottom: none; padding-bottom: 12px; }
+    .category-section.is-hidden { display: none; }
+
+    .cat-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 16px; margin-bottom: 28px;
+    }
+    .cat-header h3 {
+      margin: 6px 0 6px; font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 950; text-transform: uppercase; letter-spacing: -0.025em; line-height: 1.02;
+    }
+    .cat-desc { color: var(--body); font-size: 0.92rem; max-width: 640px; margin: 0; }
+    .cat-meta {
+      font-family: ui-monospace, monospace; font-size: 0.72rem; color: var(--muted);
+      letter-spacing: 0.1em; text-transform: uppercase;
     }
 
-    /* Spotlight Hover Card Surface */
-    .spot-card {
+    /* Unified Aspect-Ratio-Safe Media Cards (ZERO Stretching / ZERO Cropping) */
+    .gallery-grid { display: grid; gap: 18px; }
+    .grid-posters { grid-template-columns: repeat(4, 1fr); }
+    .grid-squares { grid-template-columns: repeat(3, 1fr); }
+    .grid-editorial { grid-template-columns: repeat(4, 1fr); }
+    .grid-landscape { grid-template-columns: repeat(3, 1fr); }
+    .grid-wide { grid-template-columns: repeat(2, 1fr); margin-top: 18px; }
+    .grid-brand-top { grid-template-columns: repeat(2, 1fr); max-width: 720px; margin-bottom: 18px; }
+    .grid-brand-cards { grid-template-columns: repeat(2, 1fr); }
+
+    .media-card {
+      background: var(--surface); border: 1px solid var(--border);
+      overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .media-card:hover {
+      transform: translateY(-4px); border-color: var(--pink);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+    .frame {
+      width: 100%; background: #0E0E13; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
       position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .spot-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(245, 139, 208, 0.14), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
+    /* Exact Category Aspect Ratios + object-fit: contain so NOTHING is distorted or cropped! */
+    .frame.ratio-poster { aspect-ratio: 3 / 4; padding: 10px; }
+    .frame.ratio-square { aspect-ratio: 1 / 1; padding: 8px; }
+    .frame.ratio-landscape { aspect-ratio: 1200 / 848; padding: 8px; }
+    .frame.ratio-qr { aspect-ratio: 1200 / 630; padding: 8px; }
+    .frame.ratio-ticket { aspect-ratio: 1200 / 388; padding: 8px; }
+
+    .frame img {
+      max-width: 100%; max-height: 100%; width: 100%; height: 100%;
+      object-fit: contain; display: block;
+      transition: transform 0.35s var(--ease);
     }
-    .spot-card:hover { border-color: rgba(245, 139, 208, 0.55); transform: translateY(-3px); }
-    .spot-card:hover::before { opacity: 1; }
+    .media-card:hover .frame img { transform: scale(1.035); }
+    .media-cap {
+      padding: 12px 14px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .media-title { font-size: 0.82rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .media-tag {
+      font-family: ui-monospace, monospace; font-size: 0.64rem; color: var(--pink);
+      text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap;
+    }
+
+    /* Video Reels Grid (Consistent 9:16 Vertical Presentation) */
+    .reels-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px;
+    }
+    .reel-card {
+      position: relative; aspect-ratio: 9 / 16; background: #0E0E13;
+      border: 1px solid var(--border); overflow: hidden; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 14px;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .reel-card:hover {
+      transform: translateY(-5px); border-color: var(--pink);
+      box-shadow: 0 20px 40px rgba(245, 139, 208, 0.2);
+    }
+    .reel-poster {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; transition: transform 0.4s var(--ease);
+    }
+    .reel-card:hover .reel-poster { transform: scale(1.05); }
+    .reel-card::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(10,10,13,0.3) 0%, rgba(10,10,13,0.08) 45%, rgba(10,10,13,0.86) 100%);
+    }
+    .reel-card > *:not(.reel-poster) { position: relative; z-index: 2; }
+    .reel-badge {
+      background: var(--paper); color: var(--paper-ink); font-size: 0.62rem; font-weight: 900;
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; width: fit-content;
+    }
+    .reel-play {
+      width: 50px; height: 50px; border-radius: 50%; background: rgba(245, 139, 208, 0.94);
+      color: var(--paper-ink); display: grid; place-items: center; align-self: center;
+      font-size: 1rem; transition: transform 0.2s var(--ease), background 0.2s;
+    }
+    .reel-card:hover .reel-play { transform: scale(1.12); background: #FFFFFF; }
+    .reel-info-title { font-size: 0.88rem; font-weight: 800; line-height: 1.25; text-shadow: 0 2px 10px rgba(0,0,0,0.9); }
+    .reel-info-sub { font-size: 0.7rem; color: var(--pink); font-weight: 700; margin-top: 2px; }
+
+    /* Contextual Service Inquiry Banner */
+    .service-cta-bar {
+      margin-top: 44px; padding: 28px 32px;
+      background: linear-gradient(135deg, rgba(92, 22, 78, 0.36), var(--surface));
+      border: 1px solid var(--border-strong);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .service-cta-bar h4 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 900; text-transform: uppercase; }
+    .service-cta-bar p { margin: 0; font-size: 0.9rem; color: var(--body); }
 
     /* About & Experience */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 28px;
-    }
-    .about-box { padding: 32px; }
-    .bio { color: #D4D4DF; font-size: 0.98rem; margin: 0 0 14px; }
-    .tool-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); padding: 32px; }
+    .bio { color: var(--body); font-size: 0.96rem; margin: 0 0 14px; }
+    .tool-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .tool-tag {
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
+      padding: 6px 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
     }
-    .tool-tag:hover { border-color: var(--pink); color: var(--pink); }
-
-    .exp-group {
-      font-family: ui-monospace, monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      color: var(--pink);
-      text-transform: uppercase;
-      margin: 0 0 12px;
-    }
+    .exp-group { font-family: ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.16em; color: var(--pink); text-transform: uppercase; margin: 0 0 12px; }
     .exp-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
     .exp-list:last-child { margin-bottom: 0; }
-    .exp-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
+    .exp-list li { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
     .exp-list li:last-child { border-bottom: none; padding-bottom: 0; }
     .exp-date { color: var(--muted); font-family: ui-monospace, monospace; font-size: 0.78rem; }
 
-    /* Filter Bar */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 34px;
-    }
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .f-btn {
-      padding: 9px 16px;
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .f-btn:hover { color: var(--ink); border-color: var(--pink); }
-    .f-btn[aria-pressed="true"] {
-      background: var(--paper);
-      color: var(--paper-ink);
-      border-color: var(--paper);
-      transform: rotate(-1.5deg);
-    }
-
-    /* Zig-Zag Editorial Rows */
-    .stack { display: grid; gap: 36px; }
-    .proj-row {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 32px;
-      align-items: center;
-      padding: 32px;
-    }
-    .proj-row.flipped .proj-copy { order: 2; }
-    .proj-row.flipped .proj-visual { order: 1; }
-    .proj-row.hidden { display: none; }
-    .proj-copy h3 {
-      margin: 12px 0 14px;
-      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
-      font-weight: 950;
-      letter-spacing: -0.03em;
-      line-height: 1.02;
-      text-transform: uppercase;
-    }
-    .meta { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 8px; font-size: 0.88rem; color: #CFCFDA; }
-    .meta strong {
-      color: var(--pink);
-      font-family: ui-monospace, monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-right: 4px;
-    }
-
-    /* Real Image Tiles */
-    .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .vgrid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-    .vgrid.cols-1 { grid-template-columns: 1fr; }
-    .tile {
-      position: relative;
-      aspect-ratio: 1/1;
-      border: 1px solid var(--border);
-      padding: 0;
-      display: block;
-      cursor: pointer;
-      overflow: hidden;
-      background: #16161C;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .tile.poster { aspect-ratio: 160 / 226; }
-    .tile.spread-full { aspect-ratio: 900 / 745; }
-    .tile.liyara-card { aspect-ratio: 395 / 202; grid-column: span 2; }
-    .tile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-    .tile:hover { transform: scale(1.03); border-color: var(--pink); box-shadow: 0 12px 28px rgba(245, 139, 208, 0.22); z-index: 2; }
-    .tile:hover img { transform: scale(1.06); }
-    .tile-chip {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      background: var(--paper);
-      color: var(--paper-ink);
-      font-size: 0.62rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 3px 7px;
-      transform: rotate(-2deg);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-    }
-
-    /* Interactive 7-Format Reel Deck */
-    .vtabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 24px; }
-    .vtab {
-      padding: 8px 14px;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .vtab:hover { color: var(--ink); border-color: var(--pink); }
-    .vtab[aria-selected="true"] {
-      background: var(--pink);
-      border-color: var(--pink);
-      color: var(--paper-ink);
-    }
-    .reel-deck { padding: 28px; }
-    .reels-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 16px;
-      margin-top: 22px;
-    }
-    .reel {
-      position: relative;
-      aspect-ratio: 9/16;
-      border: 1px solid var(--border);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      overflow: hidden;
-      background: #14141A;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .reel-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-    .reel::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(10,10,12,0.18) 0%, rgba(10,10,12,0.08) 45%, rgba(10,10,12,0.78) 100%);
-      pointer-events: none;
-    }
-    .reel > *:not(.reel-bg) { position: relative; z-index: 2; }
-    .reel:hover {
-      transform: translateY(-6px);
-      border-color: var(--pink);
-      box-shadow: 0 20px 40px rgba(245, 139, 208, 0.22);
-    }
-    .reel:hover .reel-bg { transform: scale(1.06); }
-    .reel-play {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(245, 139, 208, 0.92);
-      color: var(--paper-ink);
-      display: grid;
-      place-items: center;
-      align-self: center;
-      font-size: 1rem;
-      transition: transform 0.2s ease;
-    }
-    .reel:hover .reel-play { transform: scale(1.14); background: #FFFFFF; }
-
-    /* Closing CTA */
+    /* Contact Section */
     .cta-panel {
-      text-align: center;
-      padding: 64px 32px;
-      background:
-        radial-gradient(600px 300px at 50% 0%, rgba(245, 139, 208, 0.25), transparent 70%),
-        var(--surface);
+      text-align: center; padding: 64px 32px;
+      background: radial-gradient(600px 300px at 50% 0%, rgba(245, 139, 208, 0.22), transparent 70%), var(--surface);
       border: 1px solid var(--border);
     }
-    .cta-panel h2 {
-      margin: 14px 0 12px;
-      font-size: clamp(2rem, 4.5vw, 3.3rem);
-      font-weight: 950;
-      line-height: 0.96;
-      text-transform: uppercase;
-      letter-spacing: -0.03em;
-    }
+    .cta-panel h2 { margin: 14px 0 12px; font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 950; line-height: 0.98; text-transform: uppercase; }
 
-    /* Editorial Lightbox Dialog */
+    /* Accessible Lightbox Dialog */
     dialog {
-      background: #121216;
-      color: var(--ink);
-      border: 1px solid var(--pink);
-      padding: 28px;
-      max-width: 520px;
-      width: calc(100% - 32px);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
+      background: #121217; color: var(--ink); border: 1px solid var(--pink);
+      padding: 26px; max-width: 680px; width: calc(100% - 28px);
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.78);
     }
-    dialog::backdrop { background: rgba(6, 6, 8, 0.78); backdrop-filter: blur(6px); }
+    dialog::backdrop { background: rgba(6, 6, 9, 0.82); backdrop-filter: blur(8px); }
 
-    /* Scroll Reveal */
+    /* Smooth Staggered Scroll Reveal */
     .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
     }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-1.5deg) translateY(18px);
-      background: var(--paper);
-      color: var(--paper-ink);
-      padding: 10px 18px;
-      font-size: 0.8rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 400;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--paper); color: var(--paper-ink); padding: 10px 18px;
+      font-size: 0.78rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+      opacity: 0; pointer-events: none; transition: all 0.22s var(--ease); z-index: 500;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) rotate(-1.5deg) translateY(0); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 820px) {
-      .about-grid, .proj-row { grid-template-columns: 1fr; }
-      .proj-row.flipped .proj-copy, .proj-row.flipped .proj-visual { order: initial; }
-      .section-indicator { display: none; }
+    @media (max-width: 960px) {
+      .grid-posters, .grid-editorial { grid-template-columns: repeat(2, 1fr); }
+      .grid-squares, .grid-landscape { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .service-grid, .about-grid, .grid-brand-cards, .grid-wide { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .workspace-bar { top: 57px; }
     }
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
@@ -632,10 +434,10 @@
   <!-- Full-Screen Editorial Menu -->
   <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
     <button type="button" class="menu-close" id="menuClose">✕ CLOSE</button>
-    <a href="#top" class="menu-link"><span>01</span>Hero</a>
-    <a href="#about" class="menu-link"><span>02</span>About &amp; Experience</a>
-    <a href="#graphic-work" class="menu-link"><span>03</span>Graphic Layout</a>
-    <a href="#video-reels" class="menu-link"><span>04</span>Short-Form Reels</a>
+    <a href="#services" class="menu-link"><span>01</span>Select a Service</a>
+    <a href="#portfolio" class="menu-link" data-jump="video"><span>02</span>Video Editing</a>
+    <a href="#portfolio" class="menu-link" data-jump="graphic"><span>03</span>Graphic Design</a>
+    <a href="#about" class="menu-link"><span>04</span>About &amp; Experience</a>
     <a href="#contact" class="menu-link"><span>05</span>Contact</a>
   </div>
 
@@ -643,45 +445,412 @@
     <div class="nav-inner">
       <a href="#top" class="id-stack">
         <span class="id-name">Ela Punongbayan</span>
-        <span class="id-role">Multimedia &amp; Layout Designer / Philippines</span>
+        <span class="id-role">Multimedia &amp; Layout Designer</span>
       </a>
-      <div class="nav-right">
-        <span class="section-indicator" id="secIndicator">01 / INTRO</span>
-        <button type="button" class="menu-btn" id="menuOpen">= MENU</button>
-      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#portfolio" data-jump="video">Video Editing</a>
+        <a href="#portfolio" data-jump="graphic">Graphic Design</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" class="menu-btn" id="menuOpen">= MENU</button>
     </div>
   </header>
 
   <main id="top">
     <!-- Hero -->
-    <section class="hero-wrap" data-sec="01 / INTRO">
+    <section class="hero-wrap">
       <div class="backdrop-word" id="backdropWord" aria-hidden="true">PUNONGBAYAN</div>
       <div class="hero-inner reveal">
-        <span class="cutout-strip tilt-l">Available for Freelance, Retainers &amp; Full-Time Roles</span>
+        <span class="cutout tilt-l">Available for Freelance, Retainers &amp; Full-Time Roles</span>
         <h1>
-          TURNING IDEAS<br />
-          INTO <span class="pk">VISUALS</span><br />
-          THAT <span class="serif-accent">STOP</span> SCROLL
+          VISUALS &amp; <span class="pk">REELS</span><br />
+          BUILT TO <span class="serif">CONVERT</span>
         </h1>
-        <div class="hero-strips">
-          <span class="cutout-strip tilt-r">Graphic Layout • Publication Materials • Brand Identity • Posters</span>
-          <span class="cutout-strip tilt-l">Short-Form Video Editing • AI Ad Hooks • Direct-Response Reels</span>
-        </div>
+        <p class="hero-sub">
+          <strong>Multimedia &amp; Layout Designer</strong> specializing in high-retention short-form video editing and structured graphic design—organized by service so you can find what you need in seconds.
+        </p>
         <div class="hero-actions">
-          <a href="#graphic-work" class="btn btn-pink">Explore Selected Work ↓</a>
+          <a href="#services" class="btn btn-pink">Choose Your Service ↓</a>
           <button type="button" class="btn btn-ghost" id="copyHero">Copy elpngbyn@gmail.com</button>
-          <a href="https://elpngbyn.my.canva.site/creative" target="_blank" rel="noopener" class="btn btn-ghost">Live Video Showcase ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CLIENT SERVICE SELECTOR (Option A: Video Editing | Option B: Graphic Design)
+         =================================================================== -->
+    <section id="services" class="container section-pad reveal">
+      <div class="eyebrow">01 — Start Here</div>
+      <h2 class="sec-title">What Service Do You <span style="color:var(--pink);">Need?</span></h2>
+      <p class="sec-lead">Select a service below to jump straight to relevant samples—no endless scrolling required.</p>
+
+      <div class="service-grid">
+        <!-- Option A: Video Editing -->
+        <article class="service-card" id="cardVideo" data-service="video" tabindex="0">
+          <div>
+            <div class="service-head">
+              <span class="service-badge">Option A — Video</span>
+              <span class="service-count">25 Playable Reels</span>
+            </div>
+            <h3>Video Editing</h3>
+            <p class="service-desc">High-retention vertical edits, product commercials, and direct-response ad hooks crafted for mobile feeds.</p>
+            <ul class="service-list">
+              <li>Short-form video editing</li>
+              <li>TikTok and Reels editing</li>
+              <li>Promotional and advertisement videos</li>
+              <li>Product video editing</li>
+              <li>Other video editing services</li>
+            </ul>
+          </div>
+          <div class="service-actions">
+            <button type="button" class="btn btn-pink select-service-btn" data-service="video">View Video Samples →</button>
+            <a href="mailto:elpngbyn@gmail.com?subject=Video%20Editing%20Inquiry" class="btn btn-ghost">Inquire Now</a>
+          </div>
+        </article>
+
+        <!-- Option B: Graphic Design -->
+        <article class="service-card" id="cardGraphic" data-service="graphic" tabindex="0">
+          <div>
+            <div class="service-head">
+              <span class="service-badge">Option B — Design</span>
+              <span class="service-count">33 HD Designs</span>
+            </div>
+            <h3>Graphic Design</h3>
+            <p class="service-desc">Structured layouts, posters, brand identity suites, and publication spreads built for instant clarity.</p>
+            <ul class="service-list">
+              <li>Poster and promotional materials</li>
+              <li>Social media graphics</li>
+              <li>Branding and visual identity</li>
+              <li>Product advertisements &amp; marketing materials</li>
+              <li>Editorial spreads &amp; other graphic design services</li>
+            </ul>
+          </div>
+          <div class="service-actions">
+            <button type="button" class="btn btn-pink select-service-btn" data-service="graphic">View Design Samples →</button>
+            <a href="mailto:elpngbyn@gmail.com?subject=Graphic%20Design%20Inquiry" class="btn btn-ghost">Inquire Now</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STICKY SERVICE & CATEGORY FILTER BAR
+         =================================================================== -->
+    <div class="workspace-bar" id="portfolio">
+      <div class="workspace-bar-inner">
+        <div class="mode-switch" role="group" aria-label="Primary service filter">
+          <button type="button" class="mode-btn" data-mode="all" aria-pressed="true">All Work</button>
+          <button type="button" class="mode-btn" data-mode="video" aria-pressed="false">Video Editing</button>
+          <button type="button" class="mode-btn" data-mode="graphic" aria-pressed="false">Graphic Design</button>
+        </div>
+        <div class="sub-filters" id="subFilters" aria-label="Category filter"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         CATEGORIZED PORTFOLIO WORKSPACE
+         =================================================================== -->
+    <section class="container workspace-wrap">
+
+      <!-- ================= VIDEO EDITING CATEGORIES ================= -->
+      <div id="videoWorkspace">
+        <!-- V1: Product Advertisements (Video) -->
+        <div class="category-section reveal" data-group="video" data-cat="video-product">
+          <div class="cat-header">
+            <div>
+              <div class="eyebrow">Video Editing — 01</div>
+              <h3>Product Advertisements</h3>
+              <p class="cat-desc">Studio-grade product reveals, hero framing, and pacing designed to elevate fragrances, skincare, and wellness brands.</p>
+            </div>
+            <span class="cat-meta">4 Reels • 9:16 Vertical</span>
+          </div>
+          <div class="reels-grid" data-reel-cat="commercial"></div>
+        </div>
+
+        <!-- V2: Promotional & Direct-Response Video Ads -->
+        <div class="category-section reveal" data-group="video" data-cat="video-promo">
+          <div class="cat-header">
+            <div>
+              <div class="eyebrow">Video Editing — 02</div>
+              <h3>Promotional &amp; Direct-Response Ads</h3>
+              <p class="cat-desc">Hook-first UGC ads, customer testimonials, and health/wellness pattern-interrupt edits built for Meta, TikTok, and Reels.</p>
+            </div>
+            <span class="cat-meta">7 Reels • 9:16 Vertical</span>
+          </div>
+          <div class="reels-grid" data-reel-cat="promo"></div>
+        </div>
+
+        <!-- V3: Short-Form TikTok & Reels Storytelling -->
+        <div class="category-section reveal" data-group="video" data-cat="video-shortform">
+          <div class="cat-header">
+            <div>
+              <div class="eyebrow">Video Editing — 03</div>
+              <h3>TikTok, Reels &amp; AI Storytelling</h3>
+              <p class="cat-desc">Stylized 3D character ads, narrative storytelling cuts, and viral AI POV skits engineered for scroll-stopping retention.</p>
+            </div>
+            <span class="cat-meta">9 Reels • 9:16 Vertical</span>
+          </div>
+          <div class="reels-grid" data-reel-cat="storytelling"></div>
+        </div>
+
+        <!-- V4: Educational & Motion Reels -->
+        <div class="category-section reveal" data-group="video" data-cat="video-educational">
+          <div class="cat-header">
+            <div>
+              <div class="eyebrow">Video Editing — 04</div>
+              <h3>Educational &amp; Motion Reels</h3>
+              <p class="cat-desc">Repeatable faceless trivia and informational vertical reels with clean graphic callouts and timed text reveals.</p>
+            </div>
+            <span class="cat-meta">5 Reels • 9:16 Vertical</span>
+          </div>
+          <div class="reels-grid" data-reel-cat="edu"></div>
+        </div>
+
+        <!-- Video Service Inquiry Bar -->
+        <div class="service-cta-bar" id="videoCta" data-group="video">
+          <div>
+            <h4>Need a Short-Form Video Editor?</h4>
+            <p>Available for TikTok/Reels packages, product commercials, UGC ad batches, and monthly retainers.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="mailto:elpngbyn@gmail.com?subject=Video%20Editing%20Inquiry" class="btn btn-pink">Inquire for Video Editing →</a>
+            <button type="button" class="btn btn-ghost copy-trigger">Copy Email</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= GRAPHIC DESIGN CATEGORIES ================= -->
+      <div id="graphicWorkspace">
+        <!-- G1: Poster Designs (Consistent Portrait Ratio) -->
+        <div class="category-section reveal" data-group="graphic" data-cat="graphic-posters">
+          <div class="cat-header">
+            <div>
+              <div class="eyebrow">Graphic Design — 01</div>
+              <h3>Poster Designs</h3>
+              <p class="cat-desc">High-contrast portrait posters for live tournaments, campus events, and boutique product launches—displayed in full uncropped poster proportions.</p>
+            </div>
+            <span class="cat-meta">8 Posters • Portrait Format</span>
+          </div>
+          <div class="gallery-grid grid-posters">
+            <div class="media-card open-modal" data-img="assets/hd/poster_01.jpg" data-title="Circuits Individual Poster" data-summary="Event poster designed in Adobe Photoshop & Canva with bold focal typography.">
+              <div class="frame ratio-poster"><img src="assets/hd/poster_01.jpg" alt="Circuits Individual Poster" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Circuits Poster</span><span class="media-tag">Poster</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/poster_09.jpg" data-title="MLBB Tournament 2026" data-summary="Gamers’ Guild × Smart esports event schedule key visual.">
+              <div class="frame ratio-poster"><img src="assets/hd/poster_09.jpg" alt="MLBB Tournament 2026 Poster" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">MLBB Tournament</span><span class="media-tag">Esports</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/poster_03.jpg" data-title="Team Spotlight Poster" data-summary="Competitive gaming key visual engineered for instant distance readability.">
+              <div class="frame ratio-poster"><img src="assets/hd/poster_03.jpg" alt="Team Spotlight Poster" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Team Spotlight</span><span class="media-tag">Key Visual</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/social_02.jpg" data-title="CODM Tournament Poster" data-summary="High-impact Call of Duty Mobile event poster.">
+              <div class="frame ratio-poster"><img src="assets/hd/social_02.jpg" alt="CODM Tournament Poster" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">CODM Event</span><span class="media-tag">Gaming</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/social_03.jpg" data-title="Valentine’s Event Poster" data-summary="Seasonal portrait promotional poster with vibrant color hierarchy.">
+              <div class="frame ratio-poster"><img src="assets/hd/social_03.jpg" alt="Valentine's Event Poster" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Valentine’s Poster</span><span class="media-tag">Seasonal</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/poster_06.jpg" data-title="Liyara Launch Poster 01" data-summary="Minimalist luxury launch poster for Liyara boutique jewelry.">
+              <div class="frame ratio-poster"><img src="assets/hd/poster_06.jpg" alt="Liyara Launch Poster 01" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Liyara Launch 01</span><span class="media-tag">Minimalist</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/poster_07.jpg" data-title="Liyara Launch Poster 02" data-summary="Minimalist typographic brand teaser poster for Liyara.">
+              <div class="frame ratio-poster"><img src="assets/hd/poster_07.jpg" alt="Liyara Launch Poster 02" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Liyara Launch 02</span><span class="media-tag">Minimalist</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/poster_08.jpg" data-title="Liyara Launch Poster 03" data-summary="Minimalist collection announcement poster for Liyara.">
+              <div class="frame ratio-poster"><img src="assets/hd/poster_08.jpg" alt="Liyara Launch Poster 03" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Liyara Launch 03</span><span class="media-tag">Minimalist</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- G2: Social Media Graphics (Consistent 1:1 Square Ratio) -->
+        <div class="category-section reveal" data-group="graphic" data-cat="graphic-social">
+          <div class="cat-header">
+            <div>
+              <div class="eyebrow">Graphic Design — 02</div>
+              <h3>Social Media Graphics</h3>
+              <p class="cat-desc">Scroll-stopping square feed announcements, campaign pubmats, and event guides tailored for Facebook and Instagram feeds.</p>
+            </div>
+            <span class="cat-meta">6 Graphics • 1:1 Square</span>
+          </div>
+          <div class="gallery-grid grid-squares">
+            <div class="media-card open-modal" data-img="assets/hd/social_01.jpg" data-title="Buwan ng Wika Pubmat" data-summary="Vibrant cultural celebration graphic designed for high social engagement.">
+              <div class="frame ratio-square"><img src="assets/hd/social_01.jpg" alt="Buwan ng Wika Pubmat" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Buwan ng Wika</span><span class="media-tag">1:1 Social</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/social_04.jpg" data-title="Community Announcement" data-summary="Clear typographic announcement formatted for mobile social feeds.">
+              <div class="frame ratio-square"><img src="assets/hd/social_04.jpg" alt="Community Announcement" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Community Update</span><span class="media-tag">1:1 Social</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/social_05.jpg" data-title="ACOES GA Attire Guide 01" data-summary="Structured event dress-code guide designed for quick mobile scanning.">
+              <div class="frame ratio-square"><img src="assets/hd/social_05.jpg" alt="ACOES GA Attire Guide 01" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">GA Attire Guide 01</span><span class="media-tag">Campaign</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/social_06.jpg" data-title="ACOES GA Attire Guide 02" data-summary="Matching carousel slide maintaining consistent color and grid alignment.">
+              <div class="frame ratio-square"><img src="assets/hd/social_06.jpg" alt="ACOES GA Attire Guide 02" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">GA Attire Guide 02</span><span class="media-tag">Carousel</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/poster_02.jpg" data-title="CODM Rules — Gamers’ Guild" data-summary="Square tournament rules graphic with structured info hierarchy.">
+              <div class="frame ratio-square"><img src="assets/hd/poster_02.jpg" alt="CODM Rules Graphic" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">CODM Guild Rules</span><span class="media-tag">Info Post</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/poster_05.jpg" data-title="Social Promo Graphic" data-summary="Clean square promotional visual crafted in Canva & Photoshop.">
+              <div class="frame ratio-square"><img src="assets/hd/poster_05.jpg" alt="Social Promo Graphic" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Social Promo</span><span class="media-tag">Promo</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- G3: Branding & Visual Identity (Native 1:1 Logos + 1.9:1 QR Cards) -->
+        <div class="category-section reveal" data-group="graphic" data-cat="graphic-branding">
+          <div class="cat-header">
+            <div>
+              <div class="eyebrow">Graphic Design — 03</div>
+              <h3>Branding &amp; Visual Identity</h3>
+              <p class="cat-desc">Complete boutique identity suite for <strong>Liyara</strong>—pairing minimalist burgundy/ivory wordmarks with practical point-of-sale Scan-to-Pay QR transaction cards.</p>
+            </div>
+            <span class="cat-meta">4 Brand Assets • Native Ratios</span>
+          </div>
+          <div class="gallery-grid grid-brand-top">
+            <div class="media-card open-modal" data-img="assets/hd/liyara_01.jpg" data-title="Liyara — Primary Dark Logo" data-summary="Luxury burgundy wordmark designed for packaging, counter signage, and brand headers.">
+              <div class="frame ratio-square"><img src="assets/hd/liyara_01.jpg" alt="Liyara Dark Logo" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Primary Dark Wordmark</span><span class="media-tag">Logo Suite</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/liyara_02.jpg" data-title="Liyara — Light Logo" data-summary="Clean ivory/white wordmark variation for print collateral and social avatars.">
+              <div class="frame ratio-square"><img src="assets/hd/liyara_02.jpg" alt="Liyara Light Logo" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Light Wordmark</span><span class="media-tag">Logo Suite</span></div>
+            </div>
+          </div>
+          <div class="gallery-grid grid-brand-cards">
+            <div class="media-card open-modal" data-img="assets/hd/liyara_03.jpg" data-title="Liyara — Dark Scan-to-Pay Card" data-summary="Point-of-sale QR checkout card (GoTyme, GCash, Maribank) unifying refined aesthetics with seamless customer transactions.">
+              <div class="frame ratio-qr"><img src="assets/hd/liyara_03.jpg" alt="Liyara Dark Scan to Pay Card" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Dark Scan-to-Pay QR Card</span><span class="media-tag">POS Collateral</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/liyara_04.jpg" data-title="Liyara — Light Scan-to-Pay Card" data-summary="Matching light-edition QR transaction card for boutique retail counters.">
+              <div class="frame ratio-qr"><img src="assets/hd/liyara_04.jpg" alt="Liyara Light Scan to Pay Card" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Light Scan-to-Pay QR Card</span><span class="media-tag">POS Collateral</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- G4: Editorial & Publication Layouts (Consistent 1:1 Spread Showcase) -->
+        <div class="category-section reveal" data-group="graphic" data-cat="graphic-editorial">
+          <div class="cat-header">
+            <div>
+              <div class="eyebrow">Graphic Design — 04</div>
+              <h3>Editorial &amp; Publication Layouts</h3>
+              <p class="cat-desc">Multi-column publication spreads, technical feature articles, and structured broadsheets designed for effortless print readability.</p>
+            </div>
+            <span class="cat-meta">8 Layouts • Flat HD Spreads</span>
+          </div>
+          <div class="gallery-grid grid-editorial">
+            <div class="media-card open-modal" data-img="assets/hd/editorial_01.jpg" data-title="Editorial Spread 01" data-summary="Structured multi-column publication spread with baseline grid alignment.">
+              <div class="frame ratio-square"><img src="assets/hd/editorial_01.jpg" alt="Editorial Spread 01" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Spread 01</span><span class="media-tag">Editorial</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/editorial_02.jpg" data-title="Editorial Spread 02" data-summary="Clean typographic hierarchy guiding readers from headline to body columns.">
+              <div class="frame ratio-square"><img src="assets/hd/editorial_02.jpg" alt="Editorial Spread 02" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Spread 02</span><span class="media-tag">Editorial</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/editorial_03.jpg" data-title="Editorial Spread 03" data-summary="Balanced visual diagrams and pull-quote formatting.">
+              <div class="frame ratio-square"><img src="assets/hd/editorial_03.jpg" alt="Editorial Spread 03" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Spread 03</span><span class="media-tag">Editorial</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/editorial_04.jpg" data-title="Editorial Spread 04" data-summary="Print-ready newsletter layout with consistent margin control.">
+              <div class="frame ratio-square"><img src="assets/hd/editorial_04.jpg" alt="Editorial Spread 04" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Spread 04</span><span class="media-tag">Editorial</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/print_01.jpg" data-title="Publication Layout 05" data-summary="High-contrast print feature layout balancing imagery and dense copy.">
+              <div class="frame ratio-square"><img src="assets/hd/print_01.jpg" alt="Publication Layout 05" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Spread 05</span><span class="media-tag">Print</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/print_02.jpg" data-title="Publication Layout 06" data-summary="Broadsheet-style layout with bold headline framing.">
+              <div class="frame ratio-square"><img src="assets/hd/print_02.jpg" alt="Publication Layout 06" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Spread 06</span><span class="media-tag">Print</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/print_03.jpg" data-title="Publication Layout 07" data-summary="Structured multi-section feature spread.">
+              <div class="frame ratio-square"><img src="assets/hd/print_03.jpg" alt="Publication Layout 07" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Spread 07</span><span class="media-tag">Print</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/print_04.jpg" data-title="Publication Layout 08" data-summary="Print collateral balancing bold display headers and crisp body blocks.">
+              <div class="frame ratio-square"><img src="assets/hd/print_04.jpg" alt="Publication Layout 08" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Spread 08</span><span class="media-tag">Print</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- G5: Marketing & Event Collaterals (Native Landscape + Wide Ticket Formats) -->
+        <div class="category-section reveal" data-group="graphic" data-cat="graphic-marketing">
+          <div class="cat-header">
+            <div>
+              <div class="eyebrow">Graphic Design — 05</div>
+              <h3>Marketing Materials &amp; Event Collaterals</h3>
+              <p class="cat-desc">Landscape campaign slides, promotional handouts, and custom wide-format event tickets—each preserved in its exact native landscape proportions.</p>
+            </div>
+            <span class="cat-meta">7 Collaterals • Landscape &amp; Banner</span>
+          </div>
+          <div class="gallery-grid grid-landscape">
+            <div class="media-card open-modal" data-img="assets/hd/pubmat_01.jpg" data-title="Marketing Slide 01" data-summary="Landscape promotional material with clean information hierarchy.">
+              <div class="frame ratio-landscape"><img src="assets/hd/pubmat_01.jpg" alt="Marketing Slide 01" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Campaign Deck 01</span><span class="media-tag">Landscape</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/pubmat_02.jpg" data-title="Marketing Slide 02" data-summary="Cohesive landscape visual asset for organizational promotions.">
+              <div class="frame ratio-landscape"><img src="assets/hd/pubmat_02.jpg" alt="Marketing Slide 02" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Campaign Deck 02</span><span class="media-tag">Landscape</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/pubmat_03.jpg" data-title="Marketing Slide 03" data-summary="Structured visual layout built for clear digital presentation.">
+              <div class="frame ratio-landscape"><img src="assets/hd/pubmat_03.jpg" alt="Marketing Slide 03" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Campaign Deck 03</span><span class="media-tag">Landscape</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/pubmat_04.jpg" data-title="Marketing Slide 04" data-summary="Landscape promotional banner balancing typography and visual accents.">
+              <div class="frame ratio-landscape"><img src="assets/hd/pubmat_04.jpg" alt="Marketing Slide 04" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Campaign Deck 04</span><span class="media-tag">Landscape</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/poster_04.jpg" data-title="Landscape Promo Banner" data-summary="Wide-format promotional layout designed for high visual clarity.">
+              <div class="frame ratio-landscape"><img src="assets/hd/poster_04.jpg" alt="Landscape Promo Banner" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Promo Banner</span><span class="media-tag">Landscape</span></div>
+            </div>
+          </div>
+
+          <!-- Wide Event Tickets in Exact 3.09:1 Ticket Aspect Ratio -->
+          <div class="gallery-grid grid-wide">
+            <div class="media-card open-modal" data-img="assets/hd/pubmat_05.jpg" data-title="AC Assembly Ticket — Captain America" data-summary="Custom wide-format themed print ticket design for live event admission.">
+              <div class="frame ratio-ticket"><img src="assets/hd/pubmat_05.jpg" alt="AC Assembly Ticket 01" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Assembly Ticket — Edition 01</span><span class="media-tag">Print Ticket</span></div>
+            </div>
+            <div class="media-card open-modal" data-img="assets/hd/pubmat_06.jpg" data-title="AC Assembly Ticket — Hulk" data-summary="Matching wide-format themed print ticket design.">
+              <div class="frame ratio-ticket"><img src="assets/hd/pubmat_06.jpg" alt="AC Assembly Ticket 02" loading="lazy" /></div>
+              <div class="media-cap"><span class="media-title">Assembly Ticket — Edition 02</span><span class="media-tag">Print Ticket</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Graphic Design Service Inquiry Bar -->
+        <div class="service-cta-bar" id="graphicCta" data-group="graphic">
+          <div>
+            <h4>Need a Graphic &amp; Layout Designer?</h4>
+            <p>Available for posters, social media graphic packages, brand identity suites, and publication layouts.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="mailto:elpngbyn@gmail.com?subject=Graphic%20Design%20Inquiry" class="btn btn-pink">Inquire for Graphic Design →</a>
+            <button type="button" class="btn btn-ghost copy-trigger">Copy Email</button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- About & Experience -->
-    <section id="about" class="container section-pad reveal" data-sec="02 / ABOUT">
+    <section id="about" class="container section-pad reveal">
       <div class="eyebrow">02 — Profile &amp; Track Record</div>
       <h2 class="sec-title">Hi, I’m <span style="color:var(--pink);">Ela.</span></h2>
-
       <div class="about-grid">
-        <div class="spot-card about-box">
+        <div class="panel">
           <p class="bio">
             I’m a Multimedia &amp; Layout Designer specializing in publication materials, brand identity, promotional layouts, and short-form video editing. I combine clean visual hierarchy with strategic pacing to turn raw ideas into cohesive, audience-ready content.
           </p>
@@ -697,8 +866,7 @@
             <span class="tool-tag">AI Video Tools</span>
           </div>
         </div>
-
-        <div class="spot-card about-box">
+        <div class="panel">
           <div class="exp-group">Professional &amp; Freelance</div>
           <ul class="exp-list">
             <li><strong>AI Video Editor</strong><span class="exp-date">2026 – Present</span></li>
@@ -716,202 +884,35 @@
       </div>
     </section>
 
-    <!-- Graphic Layout Showcase -->
-    <section id="graphic-work" class="container section-pad" data-sec="03 / LAYOUT">
-      <div class="reveal">
-        <div class="eyebrow">03 — Selected Graphic Layout</div>
-        <h2 class="sec-title">Publication, Brand &amp; <span style="color:var(--pink);">Print</span></h2>
-      </div>
-
-      <div class="filter-bar reveal">
-        <div class="filter-pills" role="group" aria-label="Filter graphic work">
-          <button type="button" class="f-btn" data-f="all" aria-pressed="true">All (6)</button>
-          <button type="button" class="f-btn" data-f="social" aria-pressed="false">Social &amp; Pubmats</button>
-          <button type="button" class="f-btn" data-f="editorial" aria-pressed="false">Editorial &amp; Print</button>
-          <button type="button" class="f-btn" data-f="brand" aria-pressed="false">Brand Identity</button>
-        </div>
-        <span id="fCount" style="font-family:ui-monospace,monospace; font-size:0.78rem; color:var(--muted);">SHOWING 06 / 06</span>
-      </div>
-
-      <div class="stack">
-        <article class="spot-card proj-row reveal" data-cat="social">
-          <div class="proj-copy">
-            <span class="cutout-strip tilt-l">01 / Social Campaigns</span>
-            <h3>Social Media Campaigns</h3>
-            <ul class="meta">
-              <li><strong>Objective:</strong> Build scroll-stopping event announcements and seasonal graphics for active social feeds.</li>
-              <li><strong>Role:</strong> Lead Graphic &amp; Layout Designer — conceptualized themes, structured hierarchy, and adapted square assets.</li>
-              <li><strong>Tools:</strong> Canva, Adobe Photoshop</li>
-              <li><strong>Impact:</strong> Strengthened feed consistency and made key event details readable at a glance.</li>
-            </ul>
-            <button type="button" class="btn btn-ghost open-modal" data-title="Social Media Campaigns" data-summary="Square social campaign series built for rapid readability, bold seasonal themes, and strong event hierarchy.">Inspect Details ↗</button>
-          </div>
-          <div class="proj-visual vgrid">
-            <div class="tile open-modal" data-img="assets/hd/social_01.jpg" data-title="Buwan ng Wika Campaign" data-summary="Original HD social campaign pubmat designed in Canva & Photoshop."><img src="assets/hd/social_01.jpg" alt="Buwan ng Wika Campaign" loading="lazy" /></div>
-            <div class="tile open-modal" data-img="assets/hd/social_02.jpg" data-title="CODM Event Pubmat" data-summary="High-energy gaming event social graphic."><img src="assets/hd/social_02.jpg" alt="CODM Event Pubmat" loading="lazy" /></div>
-            <div class="tile open-modal" data-img="assets/hd/social_03.jpg" data-title="Valentine’s Day Campaign" data-summary="Seasonal social media campaign visual."><img src="assets/hd/social_03.jpg" alt="Valentine's Day Campaign" loading="lazy" /></div>
-            <div class="tile open-modal" data-img="assets/hd/social_04.jpg" data-title="Community Announcement" data-summary="Square feed campaign announcement graphic."><img src="assets/hd/social_04.jpg" alt="Community Announcement" loading="lazy" /></div>
-            <div class="tile open-modal" data-img="assets/hd/social_05.jpg" data-title="ACOES GA Attire Guide 01" data-summary="Event attire visual guide designed for social feed clarity."><img src="assets/hd/social_05.jpg" alt="ACOES GA Attire 01" loading="lazy" /></div>
-            <div class="tile open-modal" data-img="assets/hd/social_06.jpg" data-title="ACOES GA Attire Guide 02" data-summary="Cohesive multi-slide social announcement graphic."><img src="assets/hd/social_06.jpg" alt="ACOES GA Attire 02" loading="lazy" /></div>
-          </div>
-        </article>
-
-        <article class="spot-card proj-row flipped reveal" data-cat="social">
-          <div class="proj-copy">
-            <span class="cutout-strip tilt-r">02 / Pubmats</span>
-            <h3>Digital Pubmats</h3>
-            <ul class="meta">
-              <li><strong>Objective:</strong> Communicate announcements, milestones, and organizational updates through polished digital templates.</li>
-              <li><strong>Role:</strong> Publication &amp; Layout Artist — established repeatable grid systems and enforced brand consistency.</li>
-              <li><strong>Tools:</strong> Canva, Adobe Photoshop</li>
-              <li><strong>Impact:</strong> Unified visual identity across multi-post rollouts, elevating brand credibility.</li>
-            </ul>
-            <button type="button" class="btn btn-ghost open-modal" data-title="Digital Pubmats" data-summary="Repeatable pubmat templates engineered for consistent multi-post organizational rollouts.">Inspect Details ↗</button>
-          </div>
-          <div class="proj-visual vgrid">
-            <div class="tile open-modal" data-img="assets/hd/pubmat_01.jpg" data-title="Digital Pubmat 01" data-summary="Original HD organizational publication material."><img src="assets/hd/pubmat_01.jpg" alt="Digital Pubmat 01" loading="lazy" /></div>
-            <div class="tile open-modal" data-img="assets/hd/pubmat_02.jpg" data-title="Digital Pubmat 02" data-summary="Original HD organizational publication material."><img src="assets/hd/pubmat_02.jpg" alt="Digital Pubmat 02" loading="lazy" /></div>
-            <div class="tile open-modal" data-img="assets/hd/pubmat_03.jpg" data-title="Digital Pubmat 03" data-summary="Original HD organizational publication material."><img src="assets/hd/pubmat_03.jpg" alt="Digital Pubmat 03" loading="lazy" /></div>
-            <div class="tile open-modal" data-img="assets/hd/pubmat_04.jpg" data-title="Digital Pubmat 04" data-summary="Original HD organizational publication material."><img src="assets/hd/pubmat_04.jpg" alt="Digital Pubmat 04" loading="lazy" /></div>
-            <div class="tile open-modal" data-img="assets/hd/pubmat_05.jpg" data-title="Assembly Ticket — Edition 01" data-summary="Custom themed event ticket layout."><img src="assets/hd/pubmat_05.jpg" alt="Assembly Ticket 01" loading="lazy" /></div>
-            <div class="tile open-modal" data-img="assets/hd/pubmat_06.jpg" data-title="Assembly Ticket — Edition 02" data-summary="Custom themed event ticket layout."><img src="assets/hd/pubmat_06.jpg" alt="Assembly Ticket 02" loading="lazy" /></div>
-          </div>
-        </article>
-
-        <article class="spot-card proj-row reveal" data-cat="editorial">
-          <div class="proj-copy">
-            <span class="cutout-strip tilt-l">03 / Posters</span>
-            <h3>Event &amp; Promo Posters</h3>
-            <ul class="meta">
-              <li><strong>Objective:</strong> Command immediate attention for live events, promotions, and announcements across print and digital channels.</li>
-              <li><strong>Role:</strong> Graphic Designer — engineered focal-point compositions and custom typographic pairings.</li>
-              <li><strong>Tools:</strong> Adobe Photoshop, Canva</li>
-              <li><strong>Impact:</strong> High-contrast posters communicating core messaging from a distance.</li>
-            </ul>
-            <button type="button" class="btn btn-ghost open-modal" data-title="Event &amp; Promo Posters" data-summary="Tournament, esports, and brand-launch poster designs built with bold focal hierarchy.">Inspect Details ↗</button>
-          </div>
-          <div class="proj-visual vgrid">
-            <div class="tile poster open-modal" data-img="assets/hd/poster_01.jpg" data-title="Circuits Individual Poster" data-summary="Original HD event poster engineered in Photoshop & Canva."><img src="assets/hd/poster_01.jpg" alt="Circuits Poster" loading="lazy" /></div>
-            <div class="tile poster open-modal" data-img="assets/hd/poster_02.jpg" data-title="CODM Rules — Gamers’ Guild" data-summary="Esports tournament rules & info poster."><img src="assets/hd/poster_02.jpg" alt="CODM Rules Poster" loading="lazy" /></div>
-            <div class="tile poster open-modal" data-img="assets/hd/poster_03.jpg" data-title="Team Spotlight Poster" data-summary="High-contrast competitive event poster."><img src="assets/hd/poster_03.jpg" alt="Team Spotlight Poster" loading="lazy" /></div>
-            <div class="tile poster open-modal" data-img="assets/hd/poster_09.jpg" data-title="MLBB Tournament 2026" data-summary="Gamers’ Guild × Smart event schedule key visual."><img src="assets/hd/poster_09.jpg" alt="MLBB Tournament Poster" loading="lazy" /></div>
-            <div class="tile poster open-modal" data-img="assets/hd/poster_04.jpg" data-title="Promo Key Visual 01" data-summary="Original HD promotional graphic poster."><img src="assets/hd/poster_04.jpg" alt="Promo Poster 01" loading="lazy" /></div>
-            <div class="tile poster open-modal" data-img="assets/hd/poster_05.jpg" data-title="Promo Key Visual 02" data-summary="Original HD promotional graphic poster."><img src="assets/hd/poster_05.jpg" alt="Promo Poster 02" loading="lazy" /></div>
-            <div class="tile poster open-modal" data-img="assets/hd/poster_06.jpg" data-title="Liyara Launch Poster 01" data-summary="Minimalist boutique jewelry launch poster."><img src="assets/hd/poster_06.jpg" alt="Liyara Poster 01" loading="lazy" /></div>
-            <div class="tile poster open-modal" data-img="assets/hd/poster_07.jpg" data-title="Liyara Launch Poster 02" data-summary="Minimalist boutique jewelry launch poster."><img src="assets/hd/poster_07.jpg" alt="Liyara Poster 02" loading="lazy" /></div>
-            <div class="tile poster open-modal" data-img="assets/hd/poster_08.jpg" data-title="Liyara Launch Poster 03" data-summary="Minimalist boutique jewelry launch poster."><img src="assets/hd/poster_08.jpg" alt="Liyara Poster 03" loading="lazy" /></div>
-          </div>
-        </article>
-
-        <article class="spot-card proj-row flipped reveal" data-cat="editorial">
-          <div class="proj-copy">
-            <span class="cutout-strip tilt-r">04 / Editorial</span>
-            <h3>Editorial Layouts</h3>
-            <ul class="meta">
-              <li><strong>Objective:</strong> Organize long-form articles, data, and photography into clean multi-column spreads.</li>
-              <li><strong>Role:</strong> Layout Artist — structured grid alignments, pull quotes, mastheads, and typographic hierarchy.</li>
-              <li><strong>Tools:</strong> Canva, Adobe Photoshop</li>
-              <li><strong>Impact:</strong> Transformed dense editorial copy into structured, magazine-grade spreads.</li>
-            </ul>
-            <button type="button" class="btn btn-ghost open-modal" data-title="Editorial Layouts" data-summary="Multi-column publication spreads with strict baseline alignment and pull quotes.">Inspect Details ↗</button>
-          </div>
-          <div class="proj-visual vgrid cols-2">
-            <div class="tile open-modal" style="aspect-ratio:4/3;" data-img="assets/hd/editorial_01.jpg" data-title="Editorial Spread 01" data-summary="Original flat HD multi-column publication spread."><img src="assets/hd/editorial_01.jpg" alt="Editorial Spread 01" loading="lazy" /></div>
-            <div class="tile open-modal" style="aspect-ratio:4/3;" data-img="assets/hd/editorial_02.jpg" data-title="Editorial Spread 02" data-summary="Original flat HD multi-column publication spread."><img src="assets/hd/editorial_02.jpg" alt="Editorial Spread 02" loading="lazy" /></div>
-            <div class="tile open-modal" style="aspect-ratio:4/3;" data-img="assets/hd/editorial_03.jpg" data-title="Editorial Spread 03" data-summary="Original flat HD multi-column publication spread."><img src="assets/hd/editorial_03.jpg" alt="Editorial Spread 03" loading="lazy" /></div>
-            <div class="tile open-modal" style="aspect-ratio:4/3;" data-img="assets/hd/editorial_04.jpg" data-title="Editorial Spread 04" data-summary="Original flat HD multi-column publication spread."><img src="assets/hd/editorial_04.jpg" alt="Editorial Spread 04" loading="lazy" /></div>
-          </div>
-        </article>
-
-        <article class="spot-card proj-row reveal" data-cat="editorial">
-          <div class="proj-copy">
-            <span class="cutout-strip tilt-l">05 / Print</span>
-            <h3>Print Collaterals</h3>
-            <ul class="meta">
-              <li><strong>Objective:</strong> Deliver high-density promotional details and clear calls-to-action in a fast-scanning print format.</li>
-              <li><strong>Role:</strong> Layout Designer — balanced headline emphasis, imagery cutouts, and structured info blocks.</li>
-              <li><strong>Tools:</strong> Canva, Adobe Photoshop</li>
-              <li><strong>Impact:</strong> Maximized readability and visual punch so key offers stand out immediately.</li>
-            </ul>
-            <button type="button" class="btn btn-ghost open-modal" data-title="Print Collaterals" data-summary="High-contrast broadsheet and flyer designs engineered for immediate scannability.">Inspect Details ↗</button>
-          </div>
-          <div class="proj-visual vgrid cols-2">
-            <div class="tile open-modal" style="aspect-ratio:4/3;" data-img="assets/hd/print_01.jpg" data-title="Print Collateral 01" data-summary="Original flat HD print layout and broadsheet design."><img src="assets/hd/print_01.jpg" alt="Print Collateral 01" loading="lazy" /></div>
-            <div class="tile open-modal" style="aspect-ratio:4/3;" data-img="assets/hd/print_02.jpg" data-title="Print Collateral 02" data-summary="Original flat HD print layout and broadsheet design."><img src="assets/hd/print_02.jpg" alt="Print Collateral 02" loading="lazy" /></div>
-            <div class="tile open-modal" style="aspect-ratio:4/3;" data-img="assets/hd/print_03.jpg" data-title="Print Collateral 03" data-summary="Original flat HD print layout and broadsheet design."><img src="assets/hd/print_03.jpg" alt="Print Collateral 03" loading="lazy" /></div>
-            <div class="tile open-modal" style="aspect-ratio:4/3;" data-img="assets/hd/print_04.jpg" data-title="Print Collateral 04" data-summary="Original flat HD print layout and broadsheet design."><img src="assets/hd/print_04.jpg" alt="Print Collateral 04" loading="lazy" /></div>
-          </div>
-        </article>
-
-        <article class="spot-card proj-row flipped reveal" data-cat="brand">
-          <div class="proj-copy">
-            <span class="cutout-strip tilt-r">06 / Brand Identity</span>
-            <h3>Brand Identity: Liyara</h3>
-            <ul class="meta">
-              <li><strong>Objective:</strong> Establish a refined visual identity and seamless point-of-sale experience for Liyara, a boutique jewelry brand.</li>
-              <li><strong>Role:</strong> Brand &amp; Collateral Designer — minimalist logo suite and custom "Scan to Pay" QR code transaction cards.</li>
-              <li><strong>Tools:</strong> Canva, Adobe Photoshop</li>
-              <li><strong>Impact:</strong> Unified luxury minimalism with everyday retail functionality at checkout.</li>
-            </ul>
-            <button type="button" class="btn btn-ghost open-modal" data-title="Brand Identity: Liyara" data-summary="Boutique jewelry identity suite featuring burgundy/ivory wordmarks and custom Scan-to-Pay QR checkout cards.">Inspect Details ↗</button>
-          </div>
-          <div class="proj-visual vgrid cols-2">
-            <div class="tile open-modal" data-img="assets/hd/liyara_01.jpg" data-title="Liyara — Primary Dark Mark" data-summary="Original HD burgundy luxury wordmark for packaging and displays."><img src="assets/hd/liyara_01.jpg" alt="Liyara Dark Logo" loading="lazy" /></div>
-            <div class="tile open-modal" data-img="assets/hd/liyara_02.jpg" data-title="Liyara — Light Wordmark" data-summary="Original HD ivory/white wordmark variation."><img src="assets/hd/liyara_02.jpg" alt="Liyara Light Logo" loading="lazy" /></div>
-            <div class="tile liyara-card open-modal" data-img="assets/hd/liyara_03.jpg" data-title="Liyara — Dark Scan-to-Pay Card" data-summary="Original HD point-of-sale QR payment card (GoTyme, GCash, Maribank)."><img src="assets/hd/liyara_03.jpg" alt="Liyara Dark Scan to Pay Card" loading="lazy" /></div>
-            <div class="tile liyara-card open-modal" data-img="assets/hd/liyara_04.jpg" data-title="Liyara — Light Scan-to-Pay Card" data-summary="Original HD light-edition point-of-sale QR payment card."><img src="assets/hd/liyara_04.jpg" alt="Liyara Light Scan to Pay Card" loading="lazy" /></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 7-Format Interactive Video Reel Deck -->
-    <section id="video-reels" class="container section-pad reveal" data-sec="04 / REELS">
-      <div class="eyebrow">04 — Short-Form Video Production</div>
-      <h2 class="sec-title">Vertical Reels &amp; <span style="color:var(--pink);">AI Ads</span></h2>
-      <p class="bio" style="max-width:640px;">Switch channels below to explore all 7 short-form video categories—from stylized 3D character ads and product commercials to direct-response UGC hooks.</p>
-
-      <div class="vtabs" role="tablist" id="vtabs"></div>
-
-      <div class="spot-card reel-deck">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
-          <div>
-            <h3 id="vTitle" style="margin:0; font-size:1.4rem; font-weight:950; text-transform:uppercase;"></h3>
-            <p id="vDesc" style="margin:4px 0 0; font-size:0.86rem; color:var(--muted);"></p>
-          </div>
-          <a href="https://elpngbyn.my.canva.site/creative" target="_blank" rel="noopener" class="btn btn-pink">Watch Full Reels ↗</a>
-        </div>
-        <div class="reels-grid" id="reelsGrid"></div>
-      </div>
-    </section>
-
-    <!-- Contact CTA -->
-    <section id="contact" class="container section-pad reveal" data-sec="05 / CONTACT" style="border-bottom:none;">
+    <!-- Final Contact Section -->
+    <section id="contact" class="container section-pad reveal" style="border-bottom:none;">
       <div class="cta-panel">
-        <span class="cutout-strip tilt-l">Let’s Create Something Memorable</span>
-        <h2>Ready For Your Next <span style="color:var(--pink);">Campaign?</span></h2>
-        <p class="bio" style="max-width:520px; margin:0 auto 28px;">Available for freelance projects, monthly retainers, and full-time Multimedia Design or Short-Form Video Editing roles.</p>
+        <span class="cutout tilt-l">Let’s Build Your Next Project</span>
+        <h2>Ready To Work <span style="color:var(--pink);">Together?</span></h2>
+        <p class="bio" style="max-width:520px; margin:0 auto 28px;">Choose your service below to send a direct inquiry, or copy my email for briefs and project details.</p>
         <div class="hero-actions">
-          <a href="mailto:elpngbyn@gmail.com" class="btn btn-pink">Email elpngbyn@gmail.com</a>
-          <button type="button" class="btn btn-ghost" id="copyFooter">Copy Email Address</button>
+          <a href="mailto:elpngbyn@gmail.com?subject=Video%20Editing%20Inquiry" class="btn btn-pink">Inquire: Video Editing</a>
+          <a href="mailto:elpngbyn@gmail.com?subject=Graphic%20Design%20Inquiry" class="btn btn-pink">Inquire: Graphic Design</a>
+          <button type="button" class="btn btn-ghost copy-trigger">Copy elpngbyn@gmail.com</button>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Accessible Full-Resolution Image & Inline Video Player Lightbox -->
   <dialog id="detailDialog" closedby="any">
-    <div style="display:flex; justify-content:space-between; align-items:start; gap:12px; margin-bottom:12px;">
+    <div style="display:flex; justify-content:space-between; align-items:start; gap:12px; margin-bottom:14px;">
       <div>
-        <div class="eyebrow" style="margin-bottom:4px;">Case Spotlight</div>
-        <h3 id="dialogTitle" style="margin:0; font-size:1.35rem; font-weight:950; text-transform:uppercase;"></h3>
+        <div class="eyebrow" style="margin-bottom:4px;">Portfolio Preview</div>
+        <h3 id="dialogTitle" style="margin:0; font-size:1.25rem; font-weight:950; text-transform:uppercase;"></h3>
       </div>
       <button type="button" id="dialogClose" style="background:var(--paper); color:var(--paper-ink); border:none; padding:5px 11px; font-weight:900; cursor:pointer;">✕</button>
     </div>
-    <img id="dialogImg" alt="" style="display:none; width:100%; max-height:420px; object-fit:contain; background:#0A0A0C; border:1px solid var(--border); margin-bottom:14px;" />
-    <video id="dialogVideo" controls playsinline style="display:none; width:100%; max-height:480px; background:#000; border:1px solid var(--border); margin-bottom:14px;"></video>
-    <p id="dialogBody" style="color:#D4D4DF; margin:0 0 22px; font-size:0.92rem;"></p>
+    <img id="dialogImg" alt="" style="display:none; width:100%; max-height:68vh; object-fit:contain; background:#0A0A0D; border:1px solid var(--border); margin-bottom:14px;" />
+    <video id="dialogVideo" controls playsinline style="display:none; width:100%; max-height:68vh; background:#000; border:1px solid var(--border); margin-bottom:14px;"></video>
+    <p id="dialogBody" style="color:var(--body); margin:0 0 18px; font-size:0.9rem;"></p>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-      <a href="https://elpngbyn.my.canva.site/creative" target="_blank" rel="noopener" class="btn btn-pink">Watch / View on Canva ↗</a>
+      <a id="dialogInquire" href="mailto:elpngbyn@gmail.com" class="btn btn-pink">Request Similar Project →</a>
       <button type="button" class="btn btn-ghost" id="dialogDone">Close</button>
     </div>
   </dialog>
@@ -919,29 +920,18 @@
   <div class="toast" id="toast" role="status" aria-live="polite">Copied elpngbyn@gmail.com</div>
 
   <script>
-    // 1. Scroll Bar, Backdrop Parallax & Active Section Indicator
+    // 1. Scroll Progress & Subtle Hero Parallax
     const scrollBar = document.getElementById('scrollBar');
     const backdropWord = document.getElementById('backdropWord');
-    const secIndicator = document.getElementById('secIndicator');
-    const secNodes = document.querySelectorAll('section[data-sec]');
-
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
       const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
       scrollBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-      if (backdropWord) {
-        backdropWord.style.transform = `translateX(calc(-50% - ${window.scrollY * 0.18}px))`;
-      }
-      secNodes.forEach((s) => {
-        const rect = s.getBoundingClientRect();
-        if (rect.top <= 160 && rect.bottom >= 160) {
-          secIndicator.textContent = s.dataset.sec;
-        }
-      });
+      if (backdropWord) backdropWord.style.transform = `translateX(calc(-50% - ${window.scrollY * 0.14}px))`;
     }, { passive: true });
 
-    // 2. Spotlight Hover Glow on Cards
-    document.querySelectorAll('.spot-card').forEach((card) => {
+    // Subtle Cursor Glow on Service Cards
+    document.querySelectorAll('.service-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
         card.style.setProperty('--x', `${e.clientX - r.left}px`);
@@ -949,149 +939,210 @@
       });
     });
 
-    // 3. Full-Screen Menu Overlay
+    // 2. Full-Screen Menu Overlay
     const overlay = document.getElementById('menuOverlay');
-    document.getElementById('menuOpen').addEventListener('click', () => {
-      overlay.classList.add('open');
-      overlay.setAttribute('aria-hidden', 'false');
-    });
-    function closeMenu() {
-      overlay.classList.remove('open');
-      overlay.setAttribute('aria-hidden', 'true');
-    }
+    document.getElementById('menuOpen').addEventListener('click', () => { overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); });
+    function closeMenu() { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); }
     document.getElementById('menuClose').addEventListener('click', closeMenu);
     overlay.querySelectorAll('.menu-link').forEach((a) => a.addEventListener('click', closeMenu));
 
-    // 4. Scroll Reveal
+    // 3. Populate All 25 Playable Video Reels into Categorized Grids
+    const REEL_GROUPS = {
+      commercial: [
+        { title: 'Jo Malone English Pear Ad', tag: 'Product Ad', src: 'assets/videos/commercial_01.mp4', poster: 'assets/videos/commercial_01.jpg' },
+        { title: 'Khadlaj Island Sun TikTok Shop', tag: 'Product Ad', src: 'assets/videos/commercial_02.mp4', poster: 'assets/videos/commercial_02.jpg' },
+        { title: 'Life Extension D3 Showcase', tag: 'Wellness Product', src: 'assets/videos/commercial_03.mp4', poster: 'assets/videos/commercial_03.jpg' },
+        { title: 'Kikiport Commercial Edit', tag: 'Commercial', src: 'assets/videos/commercial_04.mp4', poster: 'assets/videos/commercial_04.jpg' }
+      ],
+      promo: [
+        { title: 'Authority Stats Meta Ad', tag: 'Meta Ad', src: 'assets/videos/ugc_01.mp4', poster: 'assets/videos/ugc_01.jpg' },
+        { title: 'Real Footage Spec Edit', tag: 'Direct-Response', src: 'assets/videos/ugc_02.mp4', poster: 'assets/videos/ugc_02.jpg' },
+        { title: 'UGC Customer Testimonial', tag: 'UGC Ad', src: 'assets/videos/ugc_03.mp4', poster: 'assets/videos/ugc_03.jpg' },
+        { title: 'Direct-Response Cut 27', tag: 'Promo Ad', src: 'assets/videos/ugc_04.mp4', poster: 'assets/videos/ugc_04.jpg' },
+        { title: 'Wellness Hook Variation 01', tag: 'Wellness Hook', src: 'assets/videos/wellness_01.mp4', poster: 'assets/videos/wellness_01.jpg' },
+        { title: 'Wellness Hook Variation 02', tag: 'Wellness Hook', src: 'assets/videos/wellness_02.mp4', poster: 'assets/videos/wellness_02.jpg' },
+        { title: 'Wellness Hook Variation 03', tag: 'Wellness Hook', src: 'assets/videos/wellness_03.mp4', poster: 'assets/videos/wellness_03.jpg' }
+      ],
+      storytelling: [
+        { title: '3D Cartoon Narrative Cut', tag: 'Stylized AI', src: 'assets/videos/stylized_01.mp4', poster: 'assets/videos/stylized_01.jpg' },
+        { title: 'Fruit Salad Family Story', tag: 'Storytelling', src: 'assets/videos/stylized_02.mp4', poster: 'assets/videos/stylized_02.jpg' },
+        { title: 'Vaseline Ice Cool Song Ad', tag: '3D Song Ad', src: 'assets/videos/stylized_03.mp4', poster: 'assets/videos/stylized_03.jpg' },
+        { title: '3D Character Hook 01', tag: '3D Character', src: 'assets/videos/3d_01.mp4', poster: 'assets/videos/3d_01.jpg' },
+        { title: '3D Character Hook 02', tag: '3D Character', src: 'assets/videos/3d_02.mp4', poster: 'assets/videos/3d_02.jpg' },
+        { title: '3D Character Hook 03', tag: '3D Character', src: 'assets/videos/3d_03.mp4', poster: 'assets/videos/3d_03.jpg' },
+        { title: 'Career POV Viral Cut', tag: 'AI Skit', src: 'assets/videos/skits_01.mp4', poster: 'assets/videos/skits_01.jpg' },
+        { title: 'Try-This Hook Edit', tag: 'AI Skit', src: 'assets/videos/skits_02.mp4', poster: 'assets/videos/skits_02.jpg' },
+        { title: 'Direct-Response Skit 31', tag: 'AI Skit', src: 'assets/videos/skits_03.mp4', poster: 'assets/videos/skits_03.jpg' }
+      ],
+      edu: [
+        { title: 'Palawan Origins Reel', tag: 'Educational', src: 'assets/videos/edu_01.mp4', poster: 'assets/videos/edu_01.jpg' },
+        { title: 'Pancit History Reel', tag: 'Educational', src: 'assets/videos/edu_02.mp4', poster: 'assets/videos/edu_02.jpg' },
+        { title: 'Patent Trivia Reel', tag: 'Educational', src: 'assets/videos/edu_03.mp4', poster: 'assets/videos/edu_03.jpg' },
+        { title: 'Salamat Etymology Reel', tag: 'Educational', src: 'assets/videos/edu_04.mp4', poster: 'assets/videos/edu_04.jpg' },
+        { title: 'Sanskrit Roots Reel', tag: 'Educational', src: 'assets/videos/edu_05.mp4', poster: 'assets/videos/edu_05.jpg' }
+      ]
+    };
+
+    document.querySelectorAll('.reels-grid[data-reel-cat]').forEach((grid) => {
+      const list = REEL_GROUPS[grid.dataset.reelCat] || [];
+      grid.innerHTML = list.map((item, i) => `
+        <div class="reel-card open-modal" tabindex="0" role="button" data-video="${item.src}" data-poster="${item.poster}" data-title="${item.title}" data-summary="${item.tag} — Edited for high mobile retention, clean pacing, and scroll-stopping hooks." data-service-type="video">
+          <img class="reel-poster" src="${item.poster}" alt="${item.title}" loading="lazy" />
+          <span class="reel-badge">0${i + 1} • PLAY</span>
+          <div class="reel-play" aria-hidden="true">▶</div>
+          <div>
+            <div class="reel-info-title">${item.title}</div>
+            <div class="reel-info-sub">${item.tag}</div>
+          </div>
+        </div>
+      `).join('');
+    });
+
+    // 4. Smart Service Selector & Category Filtering
+    const SUB_PILLS = {
+      all: [
+        { id: 'all', label: 'All Categories' },
+        { id: 'video-product', label: 'Product Ads (Video)' },
+        { id: 'video-promo', label: 'Promo & UGC' },
+        { id: 'graphic-posters', label: 'Poster Designs' },
+        { id: 'graphic-social', label: 'Social Media' },
+        { id: 'graphic-branding', label: 'Branding' }
+      ],
+      video: [
+        { id: 'all', label: 'All Video (25)' },
+        { id: 'video-product', label: 'Product Ads' },
+        { id: 'video-promo', label: 'Promo & UGC' },
+        { id: 'video-shortform', label: 'TikTok & AI Reels' },
+        { id: 'video-educational', label: 'Educational' }
+      ],
+      graphic: [
+        { id: 'all', label: 'All Graphic (33)' },
+        { id: 'graphic-posters', label: 'Poster Designs' },
+        { id: 'graphic-social', label: 'Social Media' },
+        { id: 'graphic-branding', label: 'Branding & Identity' },
+        { id: 'graphic-editorial', label: 'Editorial & Print' },
+        { id: 'graphic-marketing', label: 'Marketing & Tickets' }
+      ]
+    };
+
+    let activeMode = 'all';
+    let activeCat = 'all';
+    const subFiltersWrap = document.getElementById('subFilters');
+    const modeBtns = document.querySelectorAll('.mode-btn');
+    const sections = document.querySelectorAll('.category-section');
+    const videoCta = document.getElementById('videoCta');
+    const graphicCta = document.getElementById('graphicCta');
+
+    function renderSubPills() {
+      const list = SUB_PILLS[activeMode] || SUB_PILLS.all;
+      subFiltersWrap.innerHTML = list.map((p) =>
+        `<button type="button" class="sub-pill" data-cat="${p.id}" aria-pressed="${p.id === activeCat}">${p.label}</button>`
+      ).join('');
+    }
+
+    function applyFilter() {
+      modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === activeMode)));
+      document.getElementById('cardVideo').classList.toggle('is-selected', activeMode === 'video');
+      document.getElementById('cardGraphic').classList.toggle('is-selected', activeMode === 'graphic');
+
+      sections.forEach((sec) => {
+        const matchGroup = activeMode === 'all' || sec.dataset.group === activeMode;
+        const matchCat = activeCat === 'all' || sec.dataset.cat === activeCat;
+        const show = matchGroup && matchCat;
+        sec.classList.toggle('is-hidden', !show);
+        if (show) sec.classList.add('is-visible');
+      });
+
+      videoCta.style.display = (activeMode === 'all' || activeMode === 'video') ? 'flex' : 'none';
+      graphicCta.style.display = (activeMode === 'all' || activeMode === 'graphic') ? 'flex' : 'none';
+      renderSubPills();
+    }
+
+    function selectService(mode, shouldScroll = false) {
+      activeMode = mode;
+      activeCat = 'all';
+      applyFilter();
+      if (shouldScroll) {
+        document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    modeBtns.forEach((b) => b.addEventListener('click', () => selectService(b.dataset.mode, false)));
+    subFiltersWrap.addEventListener('click', (e) => {
+      const pill = e.target.closest('.sub-pill');
+      if (!pill) return;
+      activeCat = pill.dataset.cat;
+      applyFilter();
+    });
+
+    document.querySelectorAll('.select-service-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectService(btn.dataset.service, true);
+      });
+    });
+    document.querySelectorAll('.service-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        selectService(card.dataset.service, true);
+      });
+    });
+    document.querySelectorAll('[data-jump]').forEach((link) => {
+      link.addEventListener('click', () => selectService(link.dataset.jump, false));
+    });
+
+    // 5. Scroll Reveal Observer
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-    // 5. Category Filter
-    const fBtns = document.querySelectorAll('.f-btn');
-    const pRows = document.querySelectorAll('.proj-row');
-    const fCount = document.getElementById('fCount');
-    fBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const f = btn.dataset.f;
-        fBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        let n = 0;
-        pRows.forEach((r) => {
-          const ok = f === 'all' || r.dataset.cat === f;
-          r.classList.toggle('hidden', !ok);
-          if (ok) { n++; r.classList.add('is-visible'); }
-        });
-        fCount.textContent = `SHOWING 0${n} / 0${pRows.length}`;
-      });
-    });
-
-    // 6. Interactive 7-Format Reel Switcher (25 Real Playable HD MP4 Reels!)
-    const VIDEO_CATS = [
-      { id: 'stylized', tab: 'Stylized AI', title: 'Stylized AI Storytelling Reels', desc: 'CapCut + AI Video Tools • Narrative vertical hooks engineered for high retention.', items: [
-        { title: '3D Cartoon Narrative Cut', src: 'assets/videos/stylized_01.mp4', poster: 'assets/videos/stylized_01.jpg' },
-        { title: 'Fruit Salad Family Story', src: 'assets/videos/stylized_02.mp4', poster: 'assets/videos/stylized_02.jpg' },
-        { title: 'Vaseline Ice Cool Song Ad', src: 'assets/videos/stylized_03.mp4', poster: 'assets/videos/stylized_03.jpg' }
-      ]},
-      { id: 'commercial', tab: 'Commercials', title: 'Product Commercial Reels', desc: 'CapCut + AI Video Tools • Studio-grade product reveals and hero framing.', items: [
-        { title: 'Jo Malone English Pear Ad', src: 'assets/videos/commercial_01.mp4', poster: 'assets/videos/commercial_01.jpg' },
-        { title: 'Khadlaj Island Sun TikTok Shop', src: 'assets/videos/commercial_02.mp4', poster: 'assets/videos/commercial_02.jpg' },
-        { title: 'Life Extension D3 Showcase', src: 'assets/videos/commercial_03.mp4', poster: 'assets/videos/commercial_03.jpg' },
-        { title: 'Kikiport Commercial Edit', src: 'assets/videos/commercial_04.mp4', poster: 'assets/videos/commercial_04.jpg' }
-      ]},
-      { id: 'ugc', tab: 'UGC & DR Ads', title: 'UGC & Direct-Response Ads', desc: 'CapCut • Tight dead-air cuts, dynamic mobile captions, and front-loaded hooks.', items: [
-        { title: 'Authority Stats Meta Ad', src: 'assets/videos/ugc_01.mp4', poster: 'assets/videos/ugc_01.jpg' },
-        { title: 'Real Footage Meta Spec Edit', src: 'assets/videos/ugc_02.mp4', poster: 'assets/videos/ugc_02.jpg' },
-        { title: 'UGC Customer Testimonial Ad', src: 'assets/videos/ugc_03.mp4', poster: 'assets/videos/ugc_03.jpg' },
-        { title: 'Direct-Response Ad Cut 27', src: 'assets/videos/ugc_04.mp4', poster: 'assets/videos/ugc_04.jpg' }
-      ]},
-      { id: '3d', tab: '3D Character Ads', title: '3D Animated Character Ads', desc: 'CapCut + AI Video Tools • Stylized 3D character continuity paired with comment-reply hooks.', items: [
-        { title: '3D Character Hook — Variation 01', src: 'assets/videos/3d_01.mp4', poster: 'assets/videos/3d_01.jpg' },
-        { title: '3D Character Hook — Variation 02', src: 'assets/videos/3d_02.mp4', poster: 'assets/videos/3d_02.jpg' },
-        { title: '3D Character Hook — Variation 03', src: 'assets/videos/3d_03.mp4', poster: 'assets/videos/3d_03.jpg' }
-      ]},
-      { id: 'wellness', tab: 'Health & Wellness', title: 'Health & Wellness Ad Hooks', desc: 'CapCut • Pattern-interrupt wellness hooks for supplement and lifestyle brands.', items: [
-        { title: 'Wellness Pattern-Interrupt Hook 01', src: 'assets/videos/wellness_01.mp4', poster: 'assets/videos/wellness_01.jpg' },
-        { title: 'Wellness Pattern-Interrupt Hook 02', src: 'assets/videos/wellness_02.mp4', poster: 'assets/videos/wellness_02.jpg' },
-        { title: 'Wellness Pattern-Interrupt Hook 03', src: 'assets/videos/wellness_03.mp4', poster: 'assets/videos/wellness_03.jpg' }
-      ]},
-      { id: 'skits', tab: 'AI Skits', title: 'AI Character Skits & Hooks', desc: 'CapCut + AI Video Tools • Viral POV skits with snappy timing and hook banners.', items: [
-        { title: 'Career POV Viral Cut', src: 'assets/videos/skits_01.mp4', poster: 'assets/videos/skits_01.jpg' },
-        { title: 'Try-This Hook Edit', src: 'assets/videos/skits_02.mp4', poster: 'assets/videos/skits_02.jpg' },
-        { title: 'Direct-Response Skit 31', src: 'assets/videos/skits_03.mp4', poster: 'assets/videos/skits_03.jpg' }
-      ]},
-      { id: 'edu', tab: 'Educational', title: 'Educational Motion Reels', desc: 'CapCut + Canva • Repeatable faceless trivia motion templates optimized for saves.', items: [
-        { title: 'Palawan Origins Reel', src: 'assets/videos/edu_01.mp4', poster: 'assets/videos/edu_01.jpg' },
-        { title: 'Pancit History Reel', src: 'assets/videos/edu_02.mp4', poster: 'assets/videos/edu_02.jpg' },
-        { title: 'Patent Trivia Reel', src: 'assets/videos/edu_03.mp4', poster: 'assets/videos/edu_03.jpg' },
-        { title: 'Salamat Etymology Reel', src: 'assets/videos/edu_04.mp4', poster: 'assets/videos/edu_04.jpg' },
-        { title: 'Sanskrit Roots Reel', src: 'assets/videos/edu_05.mp4', poster: 'assets/videos/edu_05.jpg' }
-      ]}
-    ];
-    const vtabs = document.getElementById('vtabs');
-    vtabs.innerHTML = VIDEO_CATS.map((c, i) => `<button type="button" class="vtab" role="tab" data-id="${c.id}" aria-selected="${i===0}">${c.tab}</button>`).join('');
-    function renderV(id) {
-      const cat = VIDEO_CATS.find((c) => c.id === id) || VIDEO_CATS[0];
-      vtabs.querySelectorAll('.vtab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.id === cat.id)));
-      document.getElementById('vTitle').textContent = cat.title;
-      document.getElementById('vDesc').textContent = cat.desc;
-      const g = document.getElementById('reelsGrid');
-      g.innerHTML = cat.items.map((item, i) => `
-        <div class="reel open-modal" tabindex="0" role="button" data-video="${item.src}" data-poster="${item.poster}" data-title="${item.title}" data-summary="${cat.title} — ${cat.desc}">
-          <img class="reel-bg" src="${item.poster}" alt="${item.title}" loading="lazy" />
-          <span class="tile-chip" style="position:static;">0${i+1} • PLAY</span>
-          <div class="reel-play">▶</div>
-          <div style="font-size:0.86rem; font-weight:800; text-shadow:0 2px 10px rgba(0,0,0,0.85);">${item.title}</div>
-        </div>
-      `).join('');
-      bindModals(g);
-    }
-    vtabs.addEventListener('click', (e) => { const b = e.target.closest('.vtab'); if (b) renderV(b.dataset.id); });
-
-    // 7. Accessible Dialog Lightbox with Full HD Image & Inline MP4 Video Player
+    // 6. Accessible Full-Res Image & Inline Video Lightbox
     const dlg = document.getElementById('detailDialog');
     const dImg = document.getElementById('dialogImg');
     const dVid = document.getElementById('dialogVideo');
+    const dInq = document.getElementById('dialogInquire');
+
     function closeDlg() {
       dVid.pause();
       dVid.removeAttribute('src');
       dVid.load();
       dlg.close();
     }
-    function bindModals(root = document) {
-      root.querySelectorAll('.open-modal').forEach((el) => {
-        el.addEventListener('click', () => {
-          document.getElementById('dialogTitle').textContent = el.dataset.title;
-          document.getElementById('dialogBody').textContent = el.dataset.summary;
-          if (el.dataset.video) {
-            dImg.style.display = 'none';
-            dVid.src = el.dataset.video;
-            dVid.poster = el.dataset.poster || '';
-            dVid.style.display = 'block';
-            dVid.play().catch(() => {});
-          } else if (el.dataset.img) {
-            dVid.pause();
-            dVid.style.display = 'none';
-            dImg.src = el.dataset.img;
-            dImg.alt = el.dataset.title;
-            dImg.style.display = 'block';
-          } else {
-            dImg.style.display = 'none';
-            dVid.style.display = 'none';
-          }
-          dlg.showModal();
-        });
-      });
-    }
+    document.querySelectorAll('.open-modal').forEach((el) => {
+      const trigger = () => {
+        document.getElementById('dialogTitle').textContent = el.dataset.title;
+        document.getElementById('dialogBody').textContent = el.dataset.summary;
+        const isVid = Boolean(el.dataset.video);
+        dInq.href = isVid
+          ? 'mailto:elpngbyn@gmail.com?subject=Video%20Editing%20Inquiry'
+          : 'mailto:elpngbyn@gmail.com?subject=Graphic%20Design%20Inquiry';
+        if (isVid) {
+          dImg.style.display = 'none';
+          dVid.src = el.dataset.video;
+          dVid.poster = el.dataset.poster || '';
+          dVid.style.display = 'block';
+          dVid.play().catch(() => {});
+        } else {
+          dVid.pause();
+          dVid.style.display = 'none';
+          dImg.src = el.dataset.img;
+          dImg.alt = el.dataset.title;
+          dImg.style.display = 'block';
+        }
+        dlg.showModal();
+      };
+      el.addEventListener('click', trigger);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trigger(); } });
+    });
     document.getElementById('dialogClose').addEventListener('click', closeDlg);
     document.getElementById('dialogDone').addEventListener('click', closeDlg);
-    dlg.addEventListener('close', () => { dVid.pause(); });
+    dlg.addEventListener('close', () => dVid.pause());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDlg(); });
-    bindModals(); renderV('stylized');
 
-    // 8. Copy Email Toast
+    // 7. Copy Email Toast
     const toast = document.getElementById('toast');
     let tt;
     function copyEmail() {
@@ -1101,7 +1152,9 @@
       tt = setTimeout(() => toast.classList.remove('show'), 2200);
     }
     document.getElementById('copyHero').addEventListener('click', copyEmail);
-    document.getElementById('copyFooter').addEventListener('click', copyEmail);
+    document.querySelectorAll('.copy-trigger').forEach((b) => b.addEventListener('click', copyEmail));
+
+    applyFilter();
   </script>
 </body>
 </html>
