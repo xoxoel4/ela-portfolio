@@ -351,6 +351,7 @@ export default function App() {
               {visibleVideos.map((cat) => (
                 <ReelOrbit
                   key={cat.id}
+                  categoryId={cat.id}
                   eyebrow={`Video Editing — ${cat.num}`}
                   title={cat.title}
                   desc={cat.desc}
