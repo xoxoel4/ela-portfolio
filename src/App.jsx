@@ -11,6 +11,7 @@ import { VIDEO_CATEGORIES, GRAPHIC_CATEGORIES } from './data/portfolioData';
 import FeaturedStory from './components/FeaturedStory';
 import ProjectRail, { cardVariants, containerVariants } from './components/ProjectRail';
 import DarkroomHeroBg from './components/DarkroomHeroBg';
+import ReelOrbit from './components/ReelOrbit';
 
 const SUB_PILLS = {
   all: [
@@ -346,44 +347,24 @@ export default function App() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              {/* Video Editing Categories */}
+              {/* Video Editing Categories — Interactive 3D Phone Orbit */}
               {visibleVideos.map((cat) => (
-                <ProjectRail
+                <ReelOrbit
                   key={cat.id}
                   eyebrow={`Video Editing — ${cat.num}`}
                   title={cat.title}
                   desc={cat.desc}
-                  countLabel={`${cat.items.length} Reels`}
-                  railClass="rail-reels"
-                >
-                  {cat.items.map((item, i) => (
-                    <motion.div
-                      key={item.src}
-                      className="reel-card"
-                      variants={cardVariants}
-                      whileHover={{ y: -5 }}
-                      onClick={() =>
-                        setModalItem({
-                          title: item.title,
-                          summary: `${item.tag} — ${cat.desc}`,
-                          video: item.src,
-                          poster: item.poster,
-                          serviceType: 'video',
-                        })
-                      }
-                    >
-                      <img className="reel-poster" src={item.poster} alt={item.title} loading="lazy" />
-                      <span className="reel-badge">0{i + 1} • PLAY</span>
-                      <div className="reel-play" aria-hidden="true">
-                        ▶
-                      </div>
-                      <div>
-                        <div className="reel-info-title">{item.title}</div>
-                        <div className="reel-info-sub">{item.tag}</div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </ProjectRail>
+                  items={cat.items}
+                  onSelectReel={(item) =>
+                    setModalItem({
+                      title: item.title,
+                      summary: `${item.tag} — ${cat.desc}`,
+                      video: item.src,
+                      poster: item.poster,
+                      serviceType: 'video',
+                    })
+                  }
+                />
               ))}
 
               {(activeMode === 'all' || activeMode === 'video') && visibleVideos.length > 0 && (
