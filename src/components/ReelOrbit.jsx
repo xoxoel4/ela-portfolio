@@ -85,8 +85,8 @@ export default function ReelOrbit({
           }
           setOrbitAngle(angleRef.current);
         } else if (!prefersReducedMotion && !isPaused && !isHovered && !isUnmuted && now >= holdUntilRef.current) {
-          // Smooth continuous orbital glide (~22s per full revolution)
-          angleRef.current += dt * 0.28;
+          // Smooth continuous orbital glide (~11.4s per full revolution)
+          angleRef.current += dt * 0.55;
           setOrbitAngle(angleRef.current);
         }
       }
@@ -134,7 +134,7 @@ export default function ReelOrbit({
 
   const stepBy = (dir) => {
     const next = (frontIndex + dir + count) % count;
-    focusIndex(next, 2600);
+    focusIndex(next, 1600);
   };
 
   const handlePointerDown = (e) => {
