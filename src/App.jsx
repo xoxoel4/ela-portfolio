@@ -23,7 +23,7 @@ const SUB_PILLS = {
     { id: 'graphic-branding', label: 'Branding' },
   ],
   video: [
-    { id: 'all', label: 'All Video (25)' },
+    { id: 'all', label: 'All Video (26)' },
     { id: 'video-product', label: 'Product Ads' },
     { id: 'video-promo', label: 'Promo & UGC' },
     { id: 'video-shortform', label: 'TikTok & AI Reels' },
@@ -226,7 +226,7 @@ export default function App() {
               <div>
                 <div className="service-head">
                   <span className="service-badge">Option A — Video</span>
-                  <span className="service-count">25 Playable Reels</span>
+                  <span className="service-count">26 Playable Reels</span>
                 </div>
                 <h3>Video Editing</h3>
                 <p className="service-desc">
