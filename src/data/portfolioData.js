@@ -78,6 +78,7 @@ export const VIDEO_CATEGORIES = [
     title: 'TikTok, Reels & AI Storytelling',
     desc: 'Stylized 3D character ads, narrative storytelling cuts, and viral AI POV skits engineered for scroll-stopping retention.',
     items: [
+      { title: 'Pet Brush 3D Pixar Song Ad', tag: '3D Song Ad', src: '/assets/videos/pet_brush_pixar_ad.mp4', poster: '/assets/videos/pet_brush_pixar_ad.jpg' },
       { title: 'Respeno 3D Animated Ad', tag: '3D Storytelling Ad', src: '/assets/videos/respeno_3d_ad.mp4', poster: '/assets/videos/respeno_3d_ad.jpg' },
       { title: '3D Cartoon Narrative Cut', tag: 'Stylized AI', src: '/assets/videos/stylized_01.mp4', poster: '/assets/videos/stylized_01.jpg' },
       { title: 'Fruit Salad Family Story', tag: 'Storytelling', src: '/assets/videos/stylized_02.mp4', poster: '/assets/videos/stylized_02.jpg' },
