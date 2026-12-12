@@ -63,6 +63,7 @@ export const VIDEO_CATEGORIES = [
     title: 'Promotional & Direct-Response Ads',
     desc: 'Hook-first UGC ads, customer testimonials, and health/wellness pattern-interrupt edits built for Meta, TikTok, and Reels.',
     items: [
+      { title: 'Ruvira UGC Ad', tag: 'UGC Ad', src: '/assets/videos/ruvira_ugc_ad.mp4', poster: '/assets/videos/ruvira_ugc_ad.jpg' },
       { title: 'Authority Stats Meta Ad', tag: 'Meta Ad', src: '/assets/videos/ugc_01.mp4', poster: '/assets/videos/ugc_01.jpg' },
       { title: 'Real Footage Spec Edit', tag: 'Direct-Response', src: '/assets/videos/ugc_02.mp4', poster: '/assets/videos/ugc_02.jpg' },
       { title: 'UGC Customer Testimonial', tag: 'UGC Ad', src: '/assets/videos/ugc_03.mp4', poster: '/assets/videos/ugc_03.jpg' },
