@@ -1,10 +1,21 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useMotionValueEvent, AnimatePresence } from 'framer-motion';
 import { FEATURED_PROJECTS } from '../data/portfolioData';
 
-export default function FeaturedStory({ onInspect }) {
+export default function FeaturedStory({ activeMode = 'all', onInspect }) {
   const containerRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);
+
+  const visibleProjects =
+    activeMode === 'video'
+      ? [...FEATURED_PROJECTS].sort((a, b) => (a.service === 'video' ? -1 : 1) - (b.service === 'video' ? -1 : 1))
+      : activeMode === 'graphic'
+      ? [...FEATURED_PROJECTS].sort((a, b) => (a.service === 'graphic' ? -1 : 1) - (b.service === 'graphic' ? -1 : 1))
+      : FEATURED_PROJECTS;
+
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [activeMode]);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -15,13 +26,14 @@ export default function FeaturedStory({ onInspect }) {
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const idx = Math.min(
-      FEATURED_PROJECTS.length - 1,
-      Math.max(0, Math.floor(latest * FEATURED_PROJECTS.length))
+      visibleProjects.length - 1,
+      Math.max(0, Math.floor(latest * visibleProjects.length))
     );
     if (idx !== activeIdx) setActiveIdx(idx);
   });
 
-  const active = FEATURED_PROJECTS[activeIdx];
+  const safeIdx = Math.min(activeIdx, visibleProjects.length - 1);
+  const active = visibleProjects[safeIdx] || visibleProjects[0];
 
   return (
     <section id="featured" className="container section-pad" ref={containerRef}>
@@ -30,21 +42,21 @@ export default function FeaturedStory({ onInspect }) {
         Pinned <span style={{ color: 'var(--pink)' }}>Storytelling</span>
       </h2>
       <p className="sec-lead">
-        Scroll naturally through three signature projects—the showcase stage on the right transitions live as you read.
+        Scroll naturally through four signature projects—combining performance video editing, 3D storytelling, and structured visual design.
       </p>
 
       <div className="featured-grid">
         <div className="featured-steps">
-          {FEATURED_PROJECTS.map((proj, idx) => (
+          {visibleProjects.map((proj, idx) => (
             <motion.article
               key={proj.id}
-              className={`feat-step ${idx === activeIdx ? 'is-active' : ''}`}
+              className={`feat-step ${idx === safeIdx ? 'is-active' : ''}`}
               onClick={() => setActiveIdx(idx)}
               whileHover={{ x: 4 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="eyebrow" style={{ marginBottom: 4 }}>
-                {proj.index} — {proj.category}
+                {String(idx + 1).padStart(2, '0')} — {proj.category}
               </div>
               <h3>{proj.title}</h3>
               <div className="feat-sub">{proj.subtitle}</div>
@@ -66,7 +78,7 @@ export default function FeaturedStory({ onInspect }) {
         <div className="featured-sticky">
           <div className="sticky-progress-row">
             <span className="cat-meta">
-              {active.index} / 0{FEATURED_PROJECTS.length}
+              {String(safeIdx + 1).padStart(2, '0')} / {String(visibleProjects.length).padStart(2, '0')}
             </span>
             <div className="sticky-progress-track">
               <motion.div className="sticky-progress-fill" style={{ scaleX: barScaleX }} />
@@ -117,6 +129,8 @@ export default function FeaturedStory({ onInspect }) {
                 onInspect({
                   title: active.title,
                   summary: active.description,
+                  role: active.subtitle,
+                  tag: active.category,
                   img: active.img,
                   video: active.video,
                   poster: active.poster,
@@ -124,7 +138,7 @@ export default function FeaturedStory({ onInspect }) {
                 })
               }
             >
-              Inspect ↗
+              {active.video ? '▶ Watch Case Study' : 'Inspect ↗'}
             </motion.button>
           </div>
         </div>

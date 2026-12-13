@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   MotionConfig,
   motion,
@@ -12,6 +12,25 @@ import FeaturedStory from './components/FeaturedStory';
 import ProjectRail, { cardVariants, containerVariants } from './components/ProjectRail';
 import DarkroomHeroBg from './components/DarkroomHeroBg';
 import ReelOrbit from './components/ReelOrbit';
+
+function getInitialServiceMode() {
+  if (typeof window === 'undefined') return 'all';
+  const param = new URLSearchParams(window.location.search).get('service');
+  return param === 'video' || param === 'graphic' ? param : 'all';
+}
+
+const ALL_REEL_PLAYLIST = VIDEO_CATEGORIES.flatMap((cat) =>
+  cat.items.map((item) => ({
+    title: item.title,
+    tag: item.tag,
+    role: item.role,
+    categoryTitle: cat.title,
+    summary: item.summary || `${item.tag} — ${cat.desc}`,
+    video: item.src,
+    poster: item.poster,
+    serviceType: 'video',
+  }))
+);
 
 const SUB_PILLS = {
   all: [
@@ -40,11 +59,11 @@ const SUB_PILLS = {
 };
 
 export default function App() {
-  const [activeMode, setActiveMode] = useState('all');
+  const [activeMode, setActiveMode] = useState(getInitialServiceMode);
   const [activeCat, setActiveCat] = useState('all');
   const [menuOpen, setMenuOpen] = useState(false);
   const [modalItem, setModalItem] = useState(null);
-  const [toastShown, setToastShown] = useState(false);
+  const [toastMsg, setToastMsg] = useState('');
 
   const heroRef = useRef(null);
   const { scrollYProgress: pageProgress } = useScroll();
@@ -58,9 +77,23 @@ export default function App() {
   const heroY = useTransform(heroProgress, [0, 1], [0, 48]);
   const heroOpacity = useTransform(heroProgress, [0, 0.85], [1, 0.25]);
 
+  const showToast = (msg) => {
+    setToastMsg(msg);
+    setTimeout(() => setToastMsg(''), 2300);
+  };
+
   const selectService = (mode, shouldScroll = false) => {
     setActiveMode(mode);
     setActiveCat('all');
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (mode === 'all') {
+        url.searchParams.delete('service');
+      } else {
+        url.searchParams.set('service', mode);
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
     if (shouldScroll) {
       document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -68,9 +101,41 @@ export default function App() {
 
   const copyEmail = () => {
     navigator.clipboard?.writeText('elpngbyn@gmail.com');
-    setToastShown(true);
-    setTimeout(() => setToastShown(false), 2200);
+    showToast('Copied elpngbyn@gmail.com');
   };
+
+  const copyVideoPortfolioLink = () => {
+    const shareUrl = `${window.location.origin}/?service=video`;
+    navigator.clipboard?.writeText(shareUrl);
+    showToast('Copied Video-Only Portfolio Link');
+  };
+
+  const openReelModal = (playlist, startIndex = 0) => {
+    const safeIdx = Math.max(0, Math.min(startIndex, playlist.length - 1));
+    const target = playlist[safeIdx];
+    if (!target) return;
+    setModalItem({ ...target, playlist, playlistIndex: safeIdx });
+  };
+
+  const stepModalReel = (dir) => {
+    setModalItem((prev) => {
+      if (!prev?.playlist?.length) return prev;
+      const len = prev.playlist.length;
+      const nextIdx = (prev.playlistIndex + dir + len) % len;
+      return { ...prev.playlist[nextIdx], playlist: prev.playlist, playlistIndex: nextIdx };
+    });
+  };
+
+  useEffect(() => {
+    if (!modalItem) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setModalItem(null);
+      if (e.key === 'ArrowRight' && modalItem.playlist?.length > 1) stepModalReel(1);
+      if (e.key === 'ArrowLeft' && modalItem.playlist?.length > 1) stepModalReel(-1);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modalItem]);
 
   const visibleVideos =
     activeMode === 'graphic'
@@ -184,9 +249,23 @@ export default function App() {
               editing and structured graphic design—organized by service so you can browse effortlessly.
             </p>
             <div className="hero-actions">
+              <motion.button
+                type="button"
+                className="btn btn-pink"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() =>
+                  openReelModal(
+                    ALL_REEL_PLAYLIST,
+                    Math.max(0, ALL_REEL_PLAYLIST.findIndex((r) => r.title === 'Derila Ergo Pillow 3D Ad'))
+                  )
+                }
+              >
+                ▶ Watch Featured Reel
+              </motion.button>
               <motion.a
                 href="#services"
-                className="btn btn-pink"
+                className="btn btn-ghost"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -299,7 +378,7 @@ export default function App() {
         </section>
 
         {/* 4. Featured Projects — Pinned Sticky Scroll Storytelling */}
-        <FeaturedStory onInspect={(item) => setModalItem(item)} />
+        <FeaturedStory activeMode={activeMode} onInspect={(item) => setModalItem(item)} />
 
         {/* Sticky Service & Category Filter Bar */}
         <div className="workspace-bar" id="portfolio">
@@ -348,36 +427,43 @@ export default function App() {
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
               {/* Video Editing Categories — Interactive 3D Phone Orbit */}
-              {visibleVideos.map((cat) => (
-                <ReelOrbit
-                  key={cat.id}
-                  categoryId={cat.id}
-                  eyebrow={`Video Editing — ${cat.num}`}
-                  title={cat.title}
-                  desc={cat.desc}
-                  items={cat.items}
-                  onSelectReel={(item) =>
-                    setModalItem({
-                      title: item.title,
-                      summary: `${item.tag} — ${cat.desc}`,
-                      video: item.src,
-                      poster: item.poster,
-                      serviceType: 'video',
-                    })
-                  }
-                />
-              ))}
+              {visibleVideos.map((cat) => {
+                const catPlaylist = cat.items.map((entry) => ({
+                  title: entry.title,
+                  tag: entry.tag,
+                  role: entry.role,
+                  categoryTitle: cat.title,
+                  summary: entry.summary || `${entry.tag} — ${cat.desc}`,
+                  video: entry.src,
+                  poster: entry.poster,
+                  serviceType: 'video',
+                }));
+                return (
+                  <ReelOrbit
+                    key={cat.id}
+                    categoryId={cat.id}
+                    eyebrow={`Video Editing — ${cat.num}`}
+                    title={cat.title}
+                    desc={cat.desc}
+                    items={cat.items}
+                    onSelectReel={(_item, idx = 0) => openReelModal(catPlaylist, idx)}
+                  />
+                );
+              })}
 
               {(activeMode === 'all' || activeMode === 'video') && visibleVideos.length > 0 && (
                 <div className="service-cta-bar">
                   <div>
                     <h4>Need a Short-Form Video Editor?</h4>
-                    <p>Available for TikTok/Reels packages, product commercials, UGC ad batches, and retainers.</p>
+                    <p>24–48 hr turnaround for TikTok/Reels, UGC hook A/B/C batches, 3D storytelling ads, and retainers.</p>
                   </div>
                   <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                     <a href="mailto:elpngbyn@gmail.com?subject=Video%20Editing%20Inquiry" className="btn btn-pink">
                       Inquire for Video Editing →
                     </a>
+                    <button type="button" className="btn btn-ghost" onClick={copyVideoPortfolioLink}>
+                      Copy Video-Only Link
+                    </button>
                     <button type="button" className="btn btn-ghost" onClick={copyEmail}>
                       Copy Email
                     </button>
@@ -551,7 +637,7 @@ export default function App() {
                 a social feed, or a 15-second vertical reel.
               </p>
               <div className="tool-row">
-                {['Canva', 'Adobe Photoshop', 'CapCut', 'Figma', 'Meta Business Suite', 'AI Video Tools'].map((t) => (
+                {['CapCut', 'Adobe Photoshop', 'Canva', 'Figma', 'ElevenLabs & AI Video', 'Meta Business Suite'].map((t) => (
                   <span key={t} className="tool-tag">
                     {t}
                   </span>
@@ -561,10 +647,34 @@ export default function App() {
             <div className="panel">
               <div className="exp-group">Professional &amp; Freelance</div>
               <ul className="exp-list">
-                <li><strong>AI Video Editor</strong><span className="exp-date">2026 – Present</span></li>
-                <li><strong>Freelance Layout Designer</strong><span className="exp-date">2023 – Present</span></li>
-                <li><strong>Social Media Manager</strong><span className="exp-date">2021 – Present</span></li>
-                <li><strong>Video Editor</strong><span className="exp-date">2016 – Present</span></li>
+                <li>
+                  <div>
+                    <strong>AI Video Editor</strong>
+                    <div className="exp-role-note">3D storytelling ads, AI scene assembly, voice sync &amp; A/B/C hook variations</div>
+                  </div>
+                  <span className="exp-date">2026 – Present</span>
+                </li>
+                <li>
+                  <div>
+                    <strong>Freelance Layout Designer</strong>
+                    <div className="exp-role-note">Brand identities, posters, POS materials &amp; publication layouts</div>
+                  </div>
+                  <span className="exp-date">2023 – Present</span>
+                </li>
+                <li>
+                  <div>
+                    <strong>Social Media Manager</strong>
+                    <div className="exp-role-note">Multi-platform campaign visuals, feed strategy &amp; scheduled growth</div>
+                  </div>
+                  <span className="exp-date">2021 – Present</span>
+                </li>
+                <li>
+                  <div>
+                    <strong>Video Editor</strong>
+                    <div className="exp-role-note">Short-form Reels/TikToks, direct-response ads, captions &amp; SFX pacing</div>
+                  </div>
+                  <span className="exp-date">2016 – Present</span>
+                </li>
               </ul>
               <div className="exp-group">Organizations &amp; Involvement</div>
               <ul className="exp-list">
@@ -621,10 +731,17 @@ export default function App() {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: 12, marginBottom: 14 }}>
                 <div>
-                  <div className="eyebrow" style={{ marginBottom: 4 }}>Portfolio Preview</div>
+                  <div className="eyebrow" style={{ marginBottom: 4 }}>
+                    {modalItem.playlist?.length > 1
+                      ? `Reel ${String(modalItem.playlistIndex + 1).padStart(2, '0')} / ${String(modalItem.playlist.length).padStart(2, '0')} • ${modalItem.categoryTitle || modalItem.tag || 'Portfolio Preview'}`
+                      : modalItem.tag || 'Portfolio Preview'}
+                  </div>
                   <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 950, textTransform: 'uppercase' }}>
                     {modalItem.title}
                   </h3>
+                  {modalItem.role && (
+                    <div className="modal-role-pill">{modalItem.role}</div>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -637,32 +754,45 @@ export default function App() {
 
               {modalItem.video ? (
                 <video
+                  key={modalItem.video}
                   src={modalItem.video}
                   poster={modalItem.poster}
                   controls
                   autoPlay
                   playsInline
-                  style={{ width: '100%', maxHeight: '66vh', background: '#000', border: '1px solid var(--border)', marginBottom: 14 }}
+                  style={{ width: '100%', maxHeight: '62vh', background: '#000', border: '1px solid var(--border)', marginBottom: 14 }}
                 />
               ) : (
                 <img
                   src={modalItem.img}
                   alt={modalItem.title}
-                  style={{ width: '100%', maxHeight: '66vh', objectFit: 'contain', background: '#0A0A0D', border: '1px solid var(--border)', marginBottom: 14 }}
+                  style={{ width: '100%', maxHeight: '62vh', objectFit: 'contain', background: '#0A0A0D', border: '1px solid var(--border)', marginBottom: 14 }}
                 />
               )}
 
               <p style={{ color: 'var(--body)', margin: '0 0 18px', fontSize: '0.9rem' }}>{modalItem.summary}</p>
-              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                <a
-                  href={`mailto:elpngbyn@gmail.com?subject=${modalItem.serviceType === 'video' ? 'Video%20Editing' : 'Graphic%20Design'}%20Inquiry`}
-                  className="btn btn-pink"
-                >
-                  Request Similar Project →
-                </a>
-                <button type="button" className="btn btn-ghost" onClick={() => setModalItem(null)}>
-                  Close
-                </button>
+              <div className="modal-actions-row">
+                {modalItem.playlist?.length > 1 && (
+                  <div className="modal-nav-group">
+                    <button type="button" className="btn btn-ghost" onClick={() => stepModalReel(-1)}>
+                      ← Prev Reel
+                    </button>
+                    <button type="button" className="btn btn-ghost" onClick={() => stepModalReel(1)}>
+                      Next Reel →
+                    </button>
+                  </div>
+                )}
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                  <a
+                    href={`mailto:elpngbyn@gmail.com?subject=${modalItem.serviceType === 'video' ? 'Video%20Editing' : 'Graphic%20Design'}%20Inquiry`}
+                    className="btn btn-pink"
+                  >
+                    Request Similar Project →
+                  </a>
+                  <button type="button" className="btn btn-ghost" onClick={() => setModalItem(null)}>
+                    Close
+                  </button>
+                </div>
               </div>
             </motion.div>
           </motion.div>
@@ -670,7 +800,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {toastShown && (
+        {toastMsg && (
           <motion.div
             className="toast"
             initial={{ opacity: 0, y: 16 }}
@@ -678,7 +808,7 @@ export default function App() {
             exit={{ opacity: 0, y: 12 }}
             role="status"
           >
-            Copied elpngbyn@gmail.com
+            {toastMsg}
           </motion.div>
         )}
       </AnimatePresence>

@@ -287,7 +287,7 @@ export default function ReelOrbit({
                         if (didDragRef.current) return;
                         if (isFront) {
                           setIsUnmuted(false);
-                          onSelectReel(item);
+                          onSelectReel(item, i);
                         } else {
                           focusIndex(i, 2800);
                         }
@@ -376,6 +376,13 @@ export default function ReelOrbit({
                 </div>
               </div>
 
+              {(activeItem?.role || activeItem?.summary) && (
+                <div className="orbit-note">
+                  {activeItem.role && <span className="orbit-role-tag">{activeItem.role}</span>}
+                  {activeItem.summary && <span className="orbit-summary-txt">{activeItem.summary}</span>}
+                </div>
+              )}
+
               {/* Synced NLE Mini-Timeline */}
               <div className="orbit-timeline" aria-hidden="true">
                 <div className="orbit-tl-track">
@@ -435,7 +442,7 @@ export default function ReelOrbit({
                 key={item.src}
                 className="reel-card orbit-grid-card"
                 whileHover={{ y: -5 }}
-                onClick={() => onSelectReel(item)}
+                onClick={() => onSelectReel(item, i)}
               >
                 <img className="reel-poster" src={item.poster} alt={item.title} loading="lazy" />
                 <span className="reel-badge">{String(i + 1).padStart(2, '0')} • PLAY</span>
